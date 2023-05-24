@@ -1,0 +1,85 @@
+### Loki 的 Alias 功能可以透過 API 獨立使用。但因為其運作原理和語言的句法 (syntax) 有關，因此仍然需要：
+
+1. 先建立一個 Loki 專案及 basic 意圖
+2. 在該專案裡更新 Alias 設定
+3. (Optional) 取得套用 Alias 後的文字預覽
+4. 套用 Alias 的設定並和 LLM 互動
+
+以下詳述程式步驟：
+
+```python3
+from requests import post
+from pprint import pprint
+
+url = "http://LokiTool_URL/loki/call/" #LokiCall URL
+
+# 1. 先建立一個 Loki 專案及 basic 意圖
+payload = {
+    "project": "Weather",    #建立專案名稱，此處以 "Weather" 為例
+    "intent": "AskWeather",  #建立意圖名稱，此處以 "AskWeather" 為例
+    "func": "create_intent", #指定功能為 "create_intent"，即建立 Loki basic 專案及意圖
+    "data": {
+        "type": "basic"      #意圖類別指定為 "basic"
+    }
+}
+response = post(url, json=payload).json()
+
+# 2. 在該專案裡更新 Alias 設定
+payload = {
+    "project": "Weather",     #延續前述專案名稱
+    "intent": "AskWeather",   #延續前述意圖名稱
+    "func": "update_alias",   #指定功能為 "update_alias"
+    "data": {
+        "alias": {            #Prompt 別名
+            "text": {           #詞彙替換：將「中央氣象局、氣象局」都換為「預言家」
+                "預言家": ["中央氣象局", "氣象局"]
+            },
+            "regex": {        #Regex 替換：將任何九碼數字，都換為 "0912345678"
+                "0912345678": ["09[0-9]{8}|\+886[0-9]{9}"]
+            },
+            "ner": {          #NER 替換：True/False 啟動/關閉
+                "id": True,        #"id": 將「中華民國身份證 (一個英文+九個數字)代換」
+                "person": True,    #"person": 將「中文三字人名及部份四字及二字人名代換」
+                "address": False,  #"address": 將「台灣地址字串代換」
+                "route": False,    #"route": 將「台灣街道名稱代換」
+                "url": False       #"url":將「URL 代換」
+            }
+        }
+    }
+}
+response = post(url, json=payload).json()
+
+# 3. (Optional) 取得套用 Alias 後的文字預覽
+payload = {
+    "project": "Weather",     #延續前述專案名稱
+    "intent": "AskWeather",   #延續前述意圖名稱
+    "func": "preview_alias",  #指定功能為 "preview_alias"
+    "data": {                 
+        "messages": [         #ChatGPT prompt：輸入要被 Alias 代換處理的內容文字
+            {"role": "assistant", "content": "中央氣象局丁小雨：「今天下午梅雨季鋒面報到，氣象局發出超大豪雨特報。」"},
+            {"role": "user", "content": "你是一個傲嬌的天氣助理，依上文，請問氣象局助理今天下午會不會下雨？"}
+        ]
+    }
+}
+response = post(url, json=payload).json()
+#預覽 Alias 代換的結果
+pprint(response)
+
+# 4. 套用 Alias 的設定並和 LLM 互動
+payload = {
+    "project": "Weather",	#延續前述專案名稱
+    "intent": "AskWeather",	#延續前述意圖名稱
+    "func": "run_alias",        #指定功能為 "run_alias"
+    "data": {
+        "messages": [	        #ChatGPT prompt：輸入要被 Alias 代換處理的內容文字
+            {"role": "assistant", "content": "中央氣象局丁小雨：「今天下午梅雨季鋒面報到，氣象局發出超大豪雨特報。」"},
+            {"role": "user", "content": "你是一個傲嬌的天氣助理，依上文，請問氣象局助理今天下午會不會下雨？"}
+        ]
+    }
+}
+#不再預覽，直接進行 Alias 代換處理後，送出到 LLM 取得回覆結果。
+response = post(url, json=payload).json()
+pprint(response)
+```
+
+藉由串接 4 組 Loki API，即可直接調用 Loki Alias 的代換功能。
