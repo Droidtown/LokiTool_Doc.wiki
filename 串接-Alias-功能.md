@@ -11,15 +11,16 @@
 from requests import post
 from pprint import pprint
 
-url = "http://LokiTool_URL/loki/call/" #LokiCall URL
-
-# 1. 先建立一個 Loki 專案及 basic 意圖
+#url = "https://api.droidtown.co/Articut/API/"  #線上版 URL
+url = "http://LokiTool_URL/loki/call/"          #LokiCall Docker 版請自訂 URL
 payload = {
-    "project": "Weather",    #建立專案名稱，此處以 "Weather" 為例
-    "intent": "AskWeather",  #建立意圖名稱，此處以 "AskWeather" 為例
-    "func": "create_intent", #指定功能為 "create_intent"，即建立 Loki basic 專案及意圖
+    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+    "project": "Weather", #專案名稱 (線上版請先在 Loki 的設定網頁裡建立一個 Project 以便取得它的專案金鑰 (loki_key))
+    "intent": "AskWeather", #意圖名稱
+    "func": "create_intent",
     "data": {
-        "type": "basic"      #意圖類別指定為 "basic"
+        "type": "basic" #意圖類別
     }
 }
 response = post(url, json=payload).json()
