@@ -63,7 +63,7 @@ response = post(url, json=payload).json()
 pprint(response)
 ```
 
-成功將額外資訊輸入至專案`Weather`中的 Assistant 時，您應該會得到以下的 response：
+成功將額外資訊輸入至專案`Weather`中意圖`AskWeather`的 Assistant 時，您應該會得到以下的 response：
 
 ```json
 {
