@@ -67,10 +67,11 @@ pprint(response)
 1. [Articut](https://api.droidtown.co/) 判斷句型
 
     上述三個問句在我們的 [Articut 斷詞系統](https://api.droidtown.co/) 中皆可以大致被分成三個部份：
-    ![Articut斷詞結果](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Utterance_Insert/UtteranceInsert_01.png?raw=true)
     - 時間`(TIME_day)`：今天
     - 名詞`(ENTITY_noun)`：天氣
     - 子句`(CLAUSE_WhatQ)`：如何
+
+    ![Articut斷詞結果](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Utterance_Insert/UtteranceInsert_01.png?raw=true)
     
 2. 比對句型
 
@@ -84,42 +85,42 @@ pprint(response)
 3. 將句型建立至意圖中
     以下詳述在專案`(Weather)`的意圖`(AskWeather)`中，新增句型並將詞性為名詞`(ENTITY_noun)`的位置勾選的程式步驟：
 
-```python
-from requests import post
-from pprint import pprint
+    ```python
+    from requests import post
+    from pprint import pprint
 
-#url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
-url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
-payload = {
-    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
-    #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
-    "project": "Weather", #專案名稱
-    "intent": "AskWeather", #意圖名稱
-    "func": "insert_utterance",
-    "data": {
-        "utterance": [ #新增的句子
-            "今天天氣如何？"
-        ],
-        "checked_list": [ #勾選的詞性
-            "ENTITY_noun"
+    #url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
+    url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
+    payload = {
+        #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+        #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+        "project": "Weather", #專案名稱
+        "intent": "AskWeather", #意圖名稱
+        "func": "insert_utterance",
+        "data": {
+            "utterance": [ #新增的句子
+                "今天天氣如何？"
+            ],
+            "checked_list": [ #勾選的詞性
+                "ENTITY_noun"
+            ]
+        }
+    }
+
+    response = post(url, json=payload).json()
+    pprint(response)
+    ```
+
+    成功輸入文句時，您應該會得到以下的 response：
+
+    ```json
+    {
+        "status": true,
+        "msg": "Success!",
+        "result_list": [
+            {"status": true, "msg": "Success!"} // 每句會有一個 result
         ]
     }
-}
-
-response = post(url, json=payload).json()
-pprint(response)
-```
-
-成功輸入文句時，您應該會得到以下的 response：
-
-```json
-{
-    "status": true,
-    "msg": "Success!",
-    "result_list": [
-    	{"status": true, "msg": "Success!"} // 每句會有一個 result
-    ]
-}
-```
+    ```
 
 藉由串接上述的 Loki API，即可在 Loki 的專案`(Weather)`中的意圖`(AskWeather)`內新增`今天天氣如何？`的句型，並將詞性為`ENTITY_noun`的位置全部勾選。

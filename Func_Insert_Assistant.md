@@ -11,13 +11,13 @@
 ### 在使用 Assitant 時，導入額外的補充內容可以增加回覆的正確性。
 
 1. 在專案裡進入任何一個有使用 Assistant 功能的[**意圖**]中，點選最下方的`Assistant 內容管理`
-![Assistant 內容管理](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_01.png?raw=true)
+    ![Assistant 內容管理](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_01.png?raw=true)
 
 2. 在跳出來的視窗中點選`新增內容`
-![Assistant 新增內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_02.png?raw=true)
+    ![Assistant 新增內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_02.png?raw=true)
 
 3. 取好對應的`KEY`，將想補充的內容輸入至`VALUE`欄位中，完成後按下`儲存內容`
-![輸入欲加至 Assistant 的內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_03.png?raw=true)
+    ![輸入欲加至 Assistant 的內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_03.png?raw=true)
 
 如此一來，便可以將知識導入 Assistant，提昇回覆的正確性。
 

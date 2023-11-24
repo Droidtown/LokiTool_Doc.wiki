@@ -6,10 +6,10 @@
 其中，`中央氣象局`和`丁小雨`都有關個人資訊，因此我們需要在 Loki 裡面設定別名來取代掉這一部份的內容。
 
 1. 在專案裡進入任何一個有使用 Assistant 功能的[**意圖**]中，在`3. 文本內容（一句一列）`的右邊找到`Prompt 別名設定`的按鈕
-![Prompt 別名設定](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Update/AliasUpdate_01.png?raw=true)
+    ![Prompt 別名設定](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Update/AliasUpdate_01.png?raw=true)
 
 2. 將欲取代的字詞和對應的別名填入表格中，按下`儲存`即可
-![填入取代詞和對應的別名](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Update/AliasUpdate_02.png?raw=true)
+    ![填入取代詞和對應的別名](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Update/AliasUpdate_02.png?raw=true)
 
 
     目前可使用的別名取代方式包含

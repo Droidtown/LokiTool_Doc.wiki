@@ -1,16 +1,18 @@
 ### Loki 支援使用 ChatGPT API，利用 Prompt 結合 Alias 替換別名後，將問題送入 ChatGpt 得到回覆。
 
 1. 進入想要套用生成模型的專案，點選上方左側的`設定生成模型`
-![設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Prompt_Update/PromptUpdate_01.png?raw=true)
+    ![設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Prompt_Update/PromptUpdate_01.png?raw=true)
 
 2. 填入您向 Open AI 申請的 API KEY，然後按下`儲存設定`
-![API_KEY](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Prompt_Update/PromptUpdate_02.png?raw=true)
+
+    ![API_KEY](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Prompt_Update/PromptUpdate_02.png?raw=true)
 
 3. 進入一個意圖，在最下方即可看到 ChatGPT Prompt 的相關設定：
     - `System`：填入 Assistant 的角色定位
     - `Assistant`：填入要補充給 Assitant 的資訊(額外說明和要求)
     - `User`：填入要問 Assitant 的問題
-![ChatGPT Prompt](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Prompt_Update/PromptUpdate_03.png?raw=true)
+    
+    ![ChatGPT Prompt](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Prompt_Update/PromptUpdate_03.png?raw=true)
 
 依照格式填寫完之後，就可以在 Loki 裡面使用 ChatGpt API，快速生成相似文本內容及自動生成回覆。
 
