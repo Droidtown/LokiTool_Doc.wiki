@@ -1,26 +1,30 @@
-### Loki 支援使用 ChatGPT API，利用 Prompt 結合 Alias 替換別名後，將問題送入 ChatGpt 得到回覆。
+### 使用 LokiTool API，迅速設定 ChatGpt Prompt 內容，搭配 Assistant 提昇模型表現。
 
-1. 進入想要套用生成模型的專案，點選上方左側的`設定生成模型`
-    ![設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Prompt_Update/PromptUpdate_01.png?raw=true)
-
-2. 填入您向 Open AI 申請的 API KEY，然後按下`儲存設定`
-
-    ![API_KEY](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Prompt_Update/PromptUpdate_02.png?raw=true)
-
-3. 進入一個意圖，在最下方即可看到 ChatGPT Prompt 的相關設定：
-    - `System`：填入 Assistant 的角色定位
-    - `Assistant`：填入要補充給 Assitant 的資訊(額外說明和要求)
-    - `User`：填入要問 Assitant 的問題
-    
-    ![ChatGPT Prompt](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Prompt_Update/PromptUpdate_03.png?raw=true)
-
-依照格式填寫完之後，就可以在 Loki 裡面使用 ChatGpt API，快速生成相似文本內容及自動生成回覆。
-
-### 使用 LokiTool API，迅速設定 ChatGpt Prompt 內容，使用生成模型。
+已知 Assistant 內有下列設定：
+```json
+[
+    {"title": "大雨",
+     "content": {
+            "NAME": "大雨",
+            "DESC": "24 小時累積雨量達 80 毫米以上，或時雨量達 40 毫米以上之降雨現象。"}},
+    {"title": "豪雨", 
+     "content": {
+            "NAME": "豪雨",
+            "DESC": "24 小時累積雨量達 200 毫米以上，或 3 小時累積雨量達 100 毫米以上之降雨現象。"}},
+    {"title": "大豪雨", 
+     "content": {
+        "NAME": "大豪雨",
+        "DESC": "24 小時累積雨量達 350 毫米以上，或 3 小時累積雨量達 200 毫米以上之降雨現象。"}},
+    {"title": "超大豪雨", 
+     "content": {
+        "NAME": "超大豪雨",
+        "DESC": "24 小時累積雨量達 500 毫米以上之降雨現象。"}}
+]
+```
 
 更新以下的 ChatGPT Prompt 設定至專案`(Weather)`內的意圖`(AskWeather)`。
 
-- Assistast 設定為 `{{NAME}}的定義為{{DATA}}`。
+- Assistant 設定為`{{NAME}}的定義為{{DESC}}`。
 - User 設定為`請依上文擬定5句回覆「{{UTTERANCE}}」的句子`。
 
 ```python
@@ -37,7 +41,7 @@ payload = {
     "func": "update_prompt",
     "data": {
         "prompt": { #ChatGPT Prompt
-            "assistant": "{{NAME}}的定義為{{DATA}}",
+            "assistant": "{{NAME}}的定義為{{DESC}}",
             "user": "請依上文擬定5句回覆「{{UTTERANCE}}」的句子。"
         }
     }
