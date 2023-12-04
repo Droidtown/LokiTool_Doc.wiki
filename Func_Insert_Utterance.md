@@ -102,7 +102,19 @@ pprint(response)
                 "今天天氣如何？"
             ],
             "checked_list": [ #勾選的詞性
-                "ENTITY_noun"
+                "ENTITY_noun", #包含所有名詞
+                #"UserDefined", 
+                #"ENTITY_num",
+                #"DegreeP",
+                #"MODIFIER_color",
+                #"LOCATION",
+                #"KNOWLEDGE_addTW",
+                #"KNOWLEDGE_routeTW",
+                #"KNOWLEDGE_lawTW",
+                #"KNOWLEDGE_url",
+                #"KNOWLEDGE_place",
+                #"KNOWLEDGE_wikiData",
+                #"KNOWLEDGE_currency"
             ]
         }
     }
