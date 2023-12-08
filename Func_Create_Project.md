@@ -37,11 +37,11 @@ pprint(response)
 
 成功建立專案時，您應該會得到以下的 response：
 
-```json
+```python
     {
         "status": true,
         "msg": "Success!",
-        //"loki_key" : "" // 每個專案會有一個其專屬的專案金鑰(loki_key)。     Docker 版不會回傳此參數！
+        #"loki_key" : "" # 每個專案會有一個其專屬的專案金鑰(loki_key)。     Docker 版不會回傳此參數！
     }
 ```
 
