@@ -16,12 +16,15 @@
 
 以下詳述在 Loki 中建立一個專案`(Weather)`的程式步驟：
 
+
+## 線上 API
+
 ```python
 from requests import post
 from pprint import pprint
 
-#url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
-url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
+url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
+#url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
 payload = {
     #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
     "func": "create_project",
@@ -32,7 +35,6 @@ payload = {
 
 response = post(url, json=payload).json()
 pprint(response)
-
 ```
 
 成功建立專案時，您應該會得到以下的 response：
@@ -44,5 +46,37 @@ pprint(response)
         #"loki_key" : "" # 每個專案會有一個其專屬的專案金鑰(loki_key)。     Docker 版不會回傳此參數！
     }
 ```
+
+
+## Docker
+
+```python
+from requests import post
+from pprint import pprint
+
+url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
+payload = {
+    "func": "create_project",
+    "project": "Weather", # 這裡填入您想要在 Loki 上建立的專案名稱(僅接受英文 [a-z, A-Z]、數字 [0-9] 和底線 [_])
+    "data": {
+        "language": "zh-tw", # 可省略 ["zh-tw", "taigi"]
+        #"version": "latest" # 可省略
+    }
+}
+
+response = post(url, json=payload).json()
+pprint(response)
+```
+
+成功建立專案時，您應該會得到以下的 response：
+
+```json
+{
+  "status": true,
+  "msg": "Success!"
+}
+```
+
+
 
 藉由串接上述的 Loki API，即可在 Loki 中建立一個名為 `Weather` 的專案。
