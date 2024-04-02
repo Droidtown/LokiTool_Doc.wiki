@@ -1,4 +1,6 @@
-### Loki 的 Alias 功能可以透過 API 獨立使用。但因為其運作原理和語言的句法 (syntax) 有關，因此仍然需要建立 Loki 專案以便在內部調用 Articut/Loki 的句法分析功能。獨立使用 Alias 的功能，需要三～四個步驟：
+### Loki API 支援 Alias 功能，讓您可以替換輸入至 LLM 的文字為相同意義的別名，保護使用者資料隱私。
+
+Loki 的 Alias 功能可以透過 API 獨立使用，但因為其運作原理和語言的句法 (syntax) 有關，因此仍然需要建立 Loki 專案以便在內部調用 Articut/Loki 的句法分析功能。獨立使用 Alias 的功能，需要三～四個步驟：
 
 1. 先建立一個 Loki 專案及 basic 意圖
 2. 在該專案裡更新 Alias 設定
