@@ -77,6 +77,4 @@ pprint(response)
 }
 ```
 
-
-
 藉由串接上述的 Loki API，即可在 Loki 中建立一個名為 `Weather` 的專案。
