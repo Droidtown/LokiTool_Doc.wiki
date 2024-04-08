@@ -14,7 +14,8 @@
 
 ### 在使用 Loki 時，我們建議您根據適用情境，分別建立對應的專案。透過使用 LokiTool API，您可以直接在 Loki 中新增專案。
 
-以下詳述在 Loki 中建立一個專案`(Weather)`的程式步驟：
+以下僅詳述在 Loki 中建立一個專案`(Weather)`的「程式」步驟：
+<br>(網頁版說明請查看 [Loki 快速上手指南](https://api.droidtown.co/document/#Loki_2))
 
 
 ## 線上 API
