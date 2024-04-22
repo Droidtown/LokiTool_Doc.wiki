@@ -94,3 +94,8 @@ pprint(response)
         #"loki_key" : "" # 每個專案會有一個其專屬的專案金鑰(loki_key)。     Docker 版不會回傳此參數！
     }
 ```
+
+更多 API 操作請洽以下的連結：
+- [新增文件](https://github.com/Droidtown/LokiTool_Doc/blob/main/LokiCall/Func_Insert_Document.md)
+- [部屬 分類/分群 模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/LokiCall/Func_Deploy_Model.md)
+- [檢查模型部屬狀態](https://github.com/Droidtown/LokiTool_Doc/blob/main/LokiCall/Func_Check_Model.md)
