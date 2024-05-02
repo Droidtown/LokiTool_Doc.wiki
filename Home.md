@@ -1,5 +1,5 @@
 # LokiTool Document
-### 歡迎來到 LokiTool Wiki！
+## 歡迎來到 LokiTool Wiki！
 LokiTool 為操作 [Loki](https://api.droidtown.co/loki/) 的 API 指令集。使用 LokiTool 提供的指令，管理您在 Loki 上的所有專案與意圖，有效率的新增大量文本與自定義辭典至 Loki 中，建立 文本分類/分群 模型並統整輸出。
 
 ## 開始使用 LokiTool
