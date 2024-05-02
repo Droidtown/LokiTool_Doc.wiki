@@ -1,10 +1,10 @@
 # LokiTool Document
 ## 歡迎來到 LokiTool Wiki！
 LokiTool 為操作 [Loki 網頁介面](https://api.droidtown.co/loki/) 的 API 指令集。所有在 Loki 網頁介面中看到的按鈕，都有相對應的 API 指令可操作。
-使用 LokiTool 提供的指令，管理您在 Loki 上的所有專案與意圖，可以快速地新增大量文本與自定義辭典內容至 Loki 中，建立語意模型、文本分類/分群模型並再串接各種應用輸出。
+使用 LokiTool 提供的指令，管理您在 Loki 上的所有專案與意圖，可以快速地新增大量文本與自定義辭典內容至 Loki 中，建立 `意圖/句型分析模型`、`文本[分類/分群]模型`，並再串接各種應用輸出。
 
 ## 開始使用 LokiTool
-Loki 支援下列數種使用方法，讓您可以在各種環境下呼叫並執行 LokiTool。
+Loki 支援 `網頁界面` 與 `Docker` 兩種使用方法，讓您可以在各種環境下呼叫並執行 LokiTool。
 
 ### 網頁界面版
 至 [Loki 網頁界面](https://api.droidtown.co/loki/) 建立帳戶後，即可免費使用線上版的 Loki！
@@ -12,7 +12,7 @@ Loki 支援下列數種使用方法，讓您可以在各種環境下呼叫並執
 ### Docker
 請參考 Articut Docker 內附的說明。
 
-## LokiTool 使用說明
+# LokiTool 使用說明
 本說明將會詳細介紹 LokiTool 的各式用法與應用情境。
 
 > 本說明適用於 [Loki 網頁界面](https://api.droidtown.co/loki/) , [英文版 Loki 網頁界面](https://api.droidtown.co/loki/) 和 Articut Docker 所附上的 LokiTool。
@@ -25,13 +25,13 @@ Loki 為語言導向的詞彙界面，是一套 `自然語言理解(NLU)` 引擎
 
 Loki 提供了數種文本模型，讓您可以依照不同的 NLP 情境，選擇最適合的模型開發和管理。
 
-### 意圖 / 句型分析模型
+## 意圖/句型分析模型
 
 執行 NLP 任務時，在不同的知識背景或是應用情境下，即使是相同的語料，也有可能代表截然不同的意義。每一個獨立的 `句型`，在不同的情境上所表達的意思也會大相逕庭。
 
 Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立一個專門的專案，處理其中會出現的所有句型 。
 
-#### 基本功能
+### 基本功能
 要建立一個 Loki 的 `意圖/句型分析模型`，請參考以下的步驟，並點擊標題獲得更詳細的說明：
 1. [創建一個專案(Create_Project_intent)](https://github.com/Droidtown/LokiTool_Doc/wiki/03_Func_Create_Project_intent):
     針對您這次的 NLP 任務建立一個專案，方便區分與管理。
@@ -53,11 +53,11 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 - [清空自定義辭典(Reset_Userdefined)](https://github.com/Droidtown/LokiTool_Doc/wiki/08_Func_Reset_Userdefined):
     清空一個專案內的所有自定義辭典。
 
-#### 額外功能
-##### [使用生成模型](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
+### 額外功能
+#### [使用生成模型](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
 使用 Loki 內的 `意圖/句型分析模型` 時，可以設定生成式模型，針對每個句型生成特定的回覆格式，自定義輸出。
 
-##### [Alias 替換別名](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%B8%B2%E6%8E%A5-Alias-%E5%8A%9F%E8%83%BD)
+#### [Alias 替換別名](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%B8%B2%E6%8E%A5-Alias-%E5%8A%9F%E8%83%BD)
 在使用生成式 AI 時，往往需要將一些真實資料帶入至模型中，以確保模型的產出無誤。但是 `將資料輸入至 AI 模型` 有導致個資外洩的風險！
 
 Loki 在使用生成模型時，可以套用 Alias 功能，以「別名」取代真實資料送至生成模型，保護使用者的資料隱私：
@@ -70,14 +70,14 @@ Loki 在使用生成模型時，可以套用 Alias 功能，以「別名」取�
 - [清空別名(Reset_Alias)](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Reset_Alias):
     清空一個專案內所有別名設定。
 
-##### [長名詞自動偵測](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
+#### [長名詞自動偵測](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
 
 使用 Loki `意圖/句型分析模型` 時，時常會需要使用到自定義辭典，根據情況建立特定的辭典庫。但有一些較為專業性，或是特有名稱等長詞彙，這類名詞通常無法被總詰出一個很好的規律，抑或是變化眾多。
 
 這時您便可以使用我們的 `長名詞自動偵測` 功能，自動偵測長名詞並建置自定義辭典中，減少模型出錯與人工校對的成本。
 
 
-### [文本 \[分類/分群\] 模型](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E5%BB%BA%E7%AB%8B%E6%96%87%E6%9C%AC%E7%9A%84%5B%E5%88%86%E9%A1%9E-OR-%E5%88%86%E7%BE%A4%5D%E6%A8%A1%E5%9E%8B)
+## [文本 \[分類/分群\] 模型](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E5%BB%BA%E7%AB%8B%E6%96%87%E6%9C%AC%E7%9A%84%5B%E5%88%86%E9%A1%9E-OR-%E5%88%86%E7%BE%A4%5D%E6%A8%A1%E5%9E%8B)
 
 在工程上，一批資料在被使用前，必定要經過前處理，整理出每筆資料的屬性，建立分類後才能進一步的做使用。由人工來處理資料，標準不僅會因人而異，也必須要耗費大量的時間和資源。
 
