@@ -18,7 +18,7 @@
 #### 建立專案
 在您登入 [Loki](https://api.droidtown.co/loki/) 之後，首先輸入您的專案名稱，並點選`建立專案`按鈕：
 
-![建立 Loki 專案](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_01.png?raw=true)
+![建立 Loki 專案](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_GreedySlime_01.png?raw=true)
 
 點選後會開啟選擇專案的界面，請依照下圖的指示操作：
 
@@ -75,7 +75,7 @@
 
 點擊左側的 `設定生成模型`，應該會跳出如下圖的視窗： 
 
-![NeuroKumoko 設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_06.png?raw=true)
+![NeuroKumoko 設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_GreedySlime_05.png?raw=true)
 
 以在 `生成模型` 欄位選擇 `OpenAI ChatGPT` 為例，填入使用 chatGPT 所需的內容，後，按下 `儲存設定`，即可在使用 `測試工具` 時自動生成測試內容摘要。
 
@@ -342,7 +342,7 @@ NeuroKumoko 會開始分析，基於這份範例資料建立一個 `工作職類
 
 則我們可以在 [測試工具](#測試工具) 內直接輸入這句文本，判斷其分類：
 
-![NeuroKumoko 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_05.png?raw=true)
+![NeuroKumoko 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_06.png?raw=true)
 
 可以看到模型判斷此段工作敘述最接近於 `RD工程師`，相對於另一個標籤 `行銷專員` 來說，此分類結果是準確的。
 
@@ -350,4 +350,4 @@ NeuroKumoko 會開始分析，基於這份範例資料建立一個 `工作職類
 
 設定好生成模型後重新執行測試工具，會得到以下的結果：
 
-![NeuroKumoko 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_05_2.png?raw=true)
+![NeuroKumoko 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_07.png?raw=true)

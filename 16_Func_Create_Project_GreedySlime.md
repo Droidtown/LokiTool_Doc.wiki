@@ -16,18 +16,18 @@
 #### 建立專案
 在您登入 [Loki](https://api.droidtown.co/loki/) 之後，首先輸入您的專案名稱，並點選`建立專案`按鈕：
 
-![建立 Loki 專案](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_01.png?raw=true)
+![建立 Loki 專案](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_GreedySlime_01.png?raw=true)
 
 點選後會開啟選擇專案的界面，請依照下圖的指示操作：
 
-![選擇專案內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_07.png?raw=true)
+![選擇專案內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_01.png?raw=true)
 
 完成之後，您就可以在下面的專案列表內找到剛剛建立的專案了，點選專案名稱即可進入該專案頁面。
 
 #### 上傳資料
 
 在專案頁面的最上方即為 `上傳資料` 的區域：
-![GreedySlime 上傳資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_08.png?raw=true)
+![GreedySlime 上傳資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_02.png?raw=true)
 
 > [!TIP]
 > 
@@ -53,7 +53,7 @@
 #### 部屬模型
 上傳資料後，按下右側的 `部屬模型`，Loki GreedySlime 便會根據您的資料開始建立分類模型。此時 GreedySlime 會開啟勿擾模式，將專案上鎖，待分析完成後您才可以重新進入。
 
-![GreedySlime 分析中](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_09.png?raw=true)
+![GreedySlime 分析中](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_03.png?raw=true)
 
 若您在模型建置完成後有新的資料要上傳，則在上傳完成後再點選一次 `部屬模型`，即可依照專案內的資料重新分析。
 
@@ -80,7 +80,7 @@
 
 點擊左側的 `設定生成模型`，應該會跳出如下圖的視窗： 
 
-![NeuroKumoko 設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_06.png?raw=true)
+![NeuroKumoko 設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_GreedySlime_05.png?raw=true)
 
 以在 `生成模型` 欄位選擇 `OpenAI ChatGPT` 為例，填入使用 chatGPT 所需的內容，後，按下 `儲存設定`，即可在使用 `測試工具` 時自動生成測試內容摘要。
 
@@ -315,27 +315,27 @@ pprint(response)
 
 經過一段時間的分析後，可以看到 GreedySlime 已經自動幫我們將這兩份會議記錄分成 44 個群組了！
 
-![GreedySlime 分析中](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_10.png?raw=true)
+![GreedySlime 分析中](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_04.png?raw=true)
 
 
 現在有一段新的會議紀錄，我們將其輸入 [測試工具](#測試工具) 中：
 > 建議四的處理說明：1、本院前於103年建置立法院開放資料服務平臺，當時提供原始檔案類、議事類、委員類、會議類、質詢類與其他類等6大類，共35項開放資料集，後調整為34項資料集。為提升系統使用效益與服務量能，本院分別於34個資料集內，新增API程式，讓民眾可自行輸入參數條件，以獲取所需之資料範圍與格式。另外，額外提供預算中心研究成果、法制局研究成果、法律提案、委員發言之API。本院於110年新增「機關權威檔」、「法名稱權威檔」、「同義詞權威檔」等3個資料集及其API程式；另於112年新增「委員會公聽會報告資訊」、「院會表決資料」及「三讀通過條文＆附帶決議資訊」等3個資料集，後續亦將提供其API程式。3、目前網站總計是提供40項的資料集以及41項的API程式。以上說明。\n主席：好，謝謝。大家有沒有什麼補充意見，或是有一些詢問？
 
-![GreedySlime 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_11.png?raw=true)
+![GreedySlime 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_05.png?raw=true)
 
 GreedySlime 判斷此段紀錄與剛剛分出的第 43 群最為相似。我們再來看看第 43 群的內容：
 
-![GreedySlime cluster_43](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_12.png?raw=true)
+![GreedySlime cluster_43](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_06.png?raw=true)
 
 由於內容太長了，所以我們並不能一眼就馬上看出這些內容之間的關聯性。這時候，就該請出我們的 [生成模型](#設定生成模型) 功能了！
 
 設定完生成模型後，我們再重新看一次第 43 群的內容：
 
-![NeuroKumoko cluster_43_2](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_13.png?raw=true)
+![NeuroKumoko cluster_43_2](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_07.png?raw=true)
 
 可以看見紅框框內出現了這個分群的摘要與重點資訊！這樣您就不用再逐字閱讀群組內的每一個條目了。
 
 接著我們重新執行測試工具，會得到以下的結果：
-![GreedySlime 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_14.png?raw=true)
+![GreedySlime 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_08.png?raw=true)
 
 如此一來，便可以一眼看出此分群的大綱與重點。
