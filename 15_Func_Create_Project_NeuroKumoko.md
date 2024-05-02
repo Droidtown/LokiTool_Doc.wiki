@@ -102,12 +102,6 @@
 
 ![NeuroKumoko 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_05.png?raw=true)
 
-> [!TIPS]
-> 
-> 成功時，測試工具內的 `result` 應會回傳以下的欄位：
-> - syntax:
-<!-- TODO: 測試工具圖片與說明 -->
-
 可以看到模型判斷此段工作敘述最接近於 `RD工程師`，相對於另一個標籤 `行銷專員` 來說，此分類結果是準確的。
 
 ### 設定生成模型
