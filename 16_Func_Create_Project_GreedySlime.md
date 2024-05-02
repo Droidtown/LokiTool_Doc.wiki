@@ -1,11 +1,16 @@
 ### 使用 Loki 上傳未分群文本資料，依據語意計算並生成分群模型。
 
+> 本說明將會先後分別介紹如何以 `Loki 線上版` 與 `LokiTool API` 建立模型。[點擊這裡直接跳至 LokiTool API 說明](#使用-lokitool-api-建立-greedyslime-分類模型)。
+
 若您僅擁有未經分類的資料集，GreedySlime 可以幫您整理資料，依照文本內容做分群。輸入新文本時，此模型可判斷該文本所屬群組，並生成該群之大綱。
 
-以下分別介紹如何以 `Loki 線上版` 與 `LokiTool API` 建立 模型：
-
-
 ## 在線上版 Loki 建立 GreedySlime 分類模型
+
+> [!NOTE]
+>
+> 假設您今天是一位輿情分析師，現在想要分析國會的會議記錄，但是由於會議記錄字數冗長、內容繁雜，加上記錄中存在許多口語助詞，使您看得眼花撩亂，不知從何開始整理。
+> 
+> 我們的 GreedySlime 可以幫您解決這個問題！
 
 ### 建立專案
 在您登入 [Loki](https://api.droidtown.co/loki/) 之後，首先輸入您的專案名稱，並點選`建立專案`按鈕：
@@ -23,46 +28,107 @@
 在專案頁面的最上方即為 `上傳資料` 的區域：
 ![GreedySlime 上傳資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_08.png?raw=true)
 
-您需要使用提供的格式範本準備您的資料：
-- title: 文本顯示標題
-- content: 文本內容
-- keyword: 一些相對重要的詞彙，若文本內有出現這些詞彙，則在計算時會加權處理
+> [!TIPS]
+>
+> 您需要使用提供的格式範本準備您的資料：
+> - title: 文本顯示標題
+> - content: 文本內容
+> - keyword(可留空，但不可省略此欄位): 一些相對重要的詞彙，若文本內有出現這些詞彙，則在計算時會加權處理
 
-準備好資料後，您可以依據您資料集的文本類型選擇對應的 `分句方法`：
-- 口語主題分句：口語化的資料，如會議記錄、講稿。
-- 書面文本分句：紙本文件格式，如合約條款、判決書。
+若是國會內的會議記錄，您只需要將內容準備成下列的格式即可（[下載範例資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/exampleFile/test_GreedySlime.json)）：
+
+```python
+[
+    {
+        "title": "﻿國會委員會第21次委員會議紀錄.",
+        "content": "時　　間　中華民國112年11月9日（星期四）...",
+        "keyword": []
+    },
+    {
+        "title": "開放國會委員會第20次委員會議紀錄.",
+        "content": "時　　間　中華民國112年8月17日（星期四）...",
+        "keyword": []
+    }
+]
+```
+
+
+> [!TIPS]
+>
+> 準備好資料後，您可以依據您資料集的文本類型選擇對應的 `分句方法`：
+> - 口語主題分句：口語化的資料，如會議記錄、講稿。
+> - 書面文本分句：紙本文件格式，如合約條款、判決書。
+>
+> 以 `國會委員會議紀錄` 為例，選擇 `口語主題分句` 效果為佳。
 
 完成後，點選 `瀏覽` 按鈕或將資料拖曳至 `上傳資料` 區域，彼時會出現資料確認的界面，確認您的資料無誤後按下 `上傳` 即可。
 
 資料成功上傳後，會顯示在下面的列表中。
 
 ### 部屬模型
-上傳資料後，按下右側的 `部屬模型`，Loki GreedySlime 便會根據您的資料開始建立分類模型。此時將無法進入專案界面，須待專案分析完成方可重新進入。
+上傳資料後，按下右側的 `部屬模型`，Loki GreedySlime 便會根據您的資料開始建立分類模型。此時 GreedySlime 會開啟勿擾模式，將專案上鎖，待分析完成後您才可以重新進入。
+
+> GreedySlime: 不要打擾我！
 
 ![GreedySlime 分析中](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_09.png?raw=true)
 
-若您已建立完模型，但是有新的資料要上傳，則在上傳完成後再點選一次 `部屬模型`，即可依照專案內的資料重新分析。
+分析完成後，可以看到 GreedySlime 已經自動幫我們將這兩份會議記錄分成 44 個群組了！
 
-p.s. 每次分析完畢後，GreedySlime 會自動生成一個附屬的 `句型分析模型` 專案，請 **不要** 刪除該專案，否則會影響到您模型的效果。
+![GreedySlime 分析中](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_10.png?raw=true)
+
+若您在模型建置完成後有新的資料要上傳，則在上傳完成後再點選一次 `部屬模型`，即可依照專案內的資料重新分析。
+
+> [!IMPORTANT]
+> 
+> 每次分析完畢後，GreedySlime 會自動生成一個附屬的 `句型分析模型` 專案。數學計算題如果沒有過程，老師依然不會給分，所以請 **不要** 刪除該專案，否則會影響到您模型的效果。
 
 ### 測試工具
 在模型建立完後，您就可以透過 `測試工具` 使用剛建立好的模型，判斷新資料屬於哪一個分類。
 
-![GreedySlime 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_05.png?raw=true)
+> [!TIPS]
+>
+> - content: 欲判斷分類的測試文本內容（內容與建模資料集格式越接近，效果越好！）
+> - keyword(非必填): 模型須注意的特殊詞彙（同上傳資料的 `keyword`）
+> - count(1~5): 輸出幾個最接近的分類數目，預設為 1（即只輸出最接近的那個分類）
+> - feature: 可調整加權的資料屬性，在您勾選後，模型會自動加重這些屬性的權重，以作為判斷分類時的依據。屬性的內容請參照 [Articut POS 說明文件](https://api.droidtown.co/document/#Pos)。
 
-- content: 欲判斷分類的測試文本內容
-- keyword: 模型須注意的特殊詞彙（同上傳資料的 `keyword`）
-- count(1~5): 輸出幾個最接近的分類數目，預設為 1（即只輸出最接近的那個分類）
-- feature: 可調整加權的資料屬性，在您勾選後，模型會自動加重這些屬性的權重，以作為判斷分類時的依據。屬性的內容請參照 [Articut Pos 說明文件](https://api.droidtown.co/document/#Pos)。
+剛剛我們已經將兩次國會會議紀錄分群完畢，現在有一段新的會議紀錄，將其輸入測試工具中：
+
+![GreedySlime 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_11.png?raw=true)
+
+GreedySlime 判斷此段紀錄與剛剛分出的第 43 群最為相似。我們再來看看第 43 群的內容：
+
+![GreedySlime cluster_43](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_12.png?raw=true)
+
+由於內容太長了，所以我們並不能一眼就馬上看出這些內容之間的關聯性。  這時候，就該請出我們的 `生成模型` 功能了！
+
+> [!IMPORTANT]
+>
+> 在使用測試工具時，每次測試完的段落，其結果會被 GreedySlime 被記錄下來。若想重新測試此段落，請稍微修改裡面的內容。
 
 ### 設定生成模型
-在使用測試工具時，除了判斷一段文本所屬的分類，您也可以設定生成模型，讀取輸入文本的內容並生成該文本在對應類別內的摘要。
+在使用 GreedySlime 測試工具時，時常會遇到分群內容過長，無法一眼了解內容資訊。您可以設定生成模型，生成每個文本在對應類別內的摘要，方便閱讀與理解每個分群的內容。
 
 點擊左側的 `設定生成模型`，應該會跳出如下圖的視窗： 
 
 ![NeuroKumoko 設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_06.png?raw=true)
 
-以在 `生成模型` 欄位選擇 `OpenAI ChatGPT` 為例，您需填入要使用該生成模型所需的內容，詳細閱讀並勾選 `免責聲明` 後，按下 `儲存設定`，即可在使用 `測試工具` 時自動生成測試內容摘要。
+以在 `生成模型` 欄位選擇 `OpenAI ChatGPT` 為例，填入使用 chatGPT 所需的內容，後，按下 `儲存設定`，即可在使用 `測試工具` 時自動生成測試內容摘要。
+
+> [!IMPORTANT]
+> 
+> 請務必詳細閱讀並勾選我們的 `免責聲明`！ 
+
+設定完生成模型後，我們再重新看一次第 43 群的內容：
+
+![NeuroKumoko cluster_43_2](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_13.png?raw=true)
+
+可以看見紅框框內出現了這個分群的 summary 與 key_info！這樣您就不用再逐字閱讀群組內的每一個條目了。
+
+接著我們重新執行測試工具，會得到以下的結果：
+![GreedySlime 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_14.png?raw=true)
+
+測試工具內也會回傳整個分群的統整資訊了！搭配生成模型的使用，能讓您更快速的擷取重點。
 
 ## 使用 LokiTool API 建立 GreedySlime 分類模型
 
@@ -95,7 +161,79 @@ pprint(response)
     }
 ```
 
-更多 API 操作請洽以下的連結：
-- [新增文件](https://github.com/Droidtown/LokiTool_Doc/blob/main/LokiCall/Func_Insert_Document.md)
-- [部屬 分類/分群 模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/LokiCall/Func_Deploy_Model.md)
-- [檢查模型部屬狀態](https://github.com/Droidtown/LokiTool_Doc/blob/main/LokiCall/Func_Check_Model.md)
+### 新增文件
+```python
+from requests import post
+from pprint import pprint
+
+#url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
+#url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
+url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
+payload = {
+    "username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    "loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+    "func": "insert_document",
+    "data": {
+        "document": [
+            {
+                "title": "範例標題1",
+                "content": "範例內文1",
+                "keyword": ["keyword1"] # 可留空，但不可省略
+            },
+            {
+                "title": "範例標題2",
+                "content": "範例內文2",
+                "keyword": ["keyword2"] # 可留空，但不可省略
+            },
+            {
+                "title": "範例標題3",
+                "content": "範例內文3",
+                "keyword": ["keyword3", "keyword4"] # 可留空，但不可省略
+            }
+        ]
+    }
+}
+
+response = post(url, json=payload).json()
+pprint(response)
+```
+
+輸出結果如下
+
+```json
+{
+    "status": true,
+    "msg": "Success!",
+    "result_list": []
+}
+```
+
+### 部屬模型
+```python
+from requests import post
+from pprint import pprint
+
+#url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
+#url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
+url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
+payload = {
+    "username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    "loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+    "func": "deploy_model",
+    "data": {}
+}
+
+response = post(url, json=payload).json()
+pprint(response)
+```
+
+輸出結果如下：
+
+```json
+{
+    "msg": "Success!",
+    "status": true
+}
+```
+
+### 檢查模型部屬狀態
