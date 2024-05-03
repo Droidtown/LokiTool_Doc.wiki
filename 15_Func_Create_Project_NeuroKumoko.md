@@ -100,7 +100,7 @@ payload = {
     #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
     "func": "create_project",
     "data": {
-        "name": "Weather", # 這裡填入您想要在 Loki 上建立的專案名稱
+        "name": "CV_classification", # 這裡填入您想要在 Loki 上建立的專案名稱
         "type": "neuro_kumoko" # 代表要建立分類模型
     }
 }
@@ -248,7 +248,7 @@ url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
 payload = {
     "username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
     "loki_key": "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。     Docker 版不需要此參數！
-    #"project": "Weather", # 這裡填入您想要查詢的 project name。     線上版不需要此參數！
+    #"project": "CV_classification", # 這裡填入您想要查詢的 project name。     線上版不需要此參數！
     "func": "get_info",
     "data": {}
 }
