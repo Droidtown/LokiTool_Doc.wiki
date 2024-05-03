@@ -318,7 +318,7 @@ pprint(response)
 ![GreedySlime 分析中](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_04.png?raw=true)
 
 
-現在有一段新的會議紀錄，我們將其輸入 [測試工具](#測試工具) 中([查看測試資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/demoFile/demo_GreedySlime.txt))：
+現在有一段新的會議紀錄，我們將其輸入 [測試工具](#測試工具) 中([查看測試資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/demoFile/test_GreedySlime.txt))：
 > 建議四的處理說明：1、本院前於103年建置立法院開放資料服務平臺，當時提供原始檔案類、議事類、委員類、會議類、質詢類與其他類等6大類，共35項開放資料集，後調整為34項資料集。為提升系統使用效益與服務量能，本院分別於34個資料集內，新增API程式，讓民眾可自行輸入參數條件，以獲取所需之資料範圍與格式。另外，額外提供預算中心研究成果、法制局研究成果、法律提案、委員發言之API。本院於110年新增「機關權威檔」、「法名稱權威檔」、「同義詞權威檔」等3個資料集及其API程式；另於112年新增「委員會公聽會報告資訊」、「院會表決資料」及「三讀通過條文＆附帶決議資訊」等3個資料集，後續亦將提供其API程式。3、目前網站總計是提供40項的資料集以及41項的API程式。以上說明。\n主席：好，謝謝。大家有沒有什麼補充意見，或是有一些詢問？
 
 ![GreedySlime 測試工具](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_05.png?raw=true)

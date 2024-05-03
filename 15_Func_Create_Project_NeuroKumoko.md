@@ -337,7 +337,7 @@ pprint(response)
 
 NeuroKumoko 會開始分析，基於這份範例資料建立一個 `工作職類` 的分類模型。這個模型可以將輸入的自傳依照 `RD工程師` 與 `行銷專員` 兩種職類標籤做分類。
 
-現在我們有一句新的職類描述([查看測試資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/demoFile/demo_NeuroKumoko.txt))：
+現在我們有一句新的職類描述([查看測試資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/demoFile/test_NeuroKumoko.txt))：
 > 2008/07起 任職為台達電子 軟韌體主任工程師
 
 則我們可以在 [測試工具](#測試工具) 內直接輸入這句文本，判斷其分類：
