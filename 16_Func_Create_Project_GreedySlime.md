@@ -294,7 +294,7 @@ pprint(response)
 
 欲使用 GreedySlime 前，您需要先在 Loki 內 [建立一個文本分群專案](#建立專案)。
 
-建立專案好了之後，您只需要將國會會議記錄準備成下列的格式即可（[下載範例資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/exampleFile/test_GreedySlime.json)）：
+建立專案好了之後，您只需要將國會會議記錄準備成下列的格式即可（[下載範例資料](https://github.com/Droidtown/LokiTool_Doc/blob/main/demoFile/demo_GreedySlime.json)）：
 
 ```python
 [
