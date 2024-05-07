@@ -43,14 +43,14 @@
 
 資料成功上傳後，會顯示在下面的列表中。
 
-#### 部屬模型
-上傳資料後，按下右側的 `部屬模型`，NeruoKumoko 便會開始建立分類模型。此時 NeuroKumoko 會開啟勿擾模式，將專案上鎖，待分析完成後您才可以重新進入。
+#### 部署模型
+上傳資料後，按下右側的 `部署模型`，NeruoKumoko 便會開始建立分類模型。此時 NeuroKumoko 會開啟勿擾模式，將專案上鎖，待分析完成後您才可以重新進入。
 
 ![NeuroKumoko 分析中](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_04.png?raw=true)
 
 只須一杯咖啡的時間，NeuroKumoko 就可以將模型建置完成，省去您親自閱讀每篇求職自傳的時間！
 
-若您在模型建置完成後有新的資料要上傳，則在上傳完成後再點選一次 `部屬模型`，即可依照專案內的資料重新分析。
+若您在模型建置完成後有新的資料要上傳，則在上傳完成後再點選一次 `部署模型`，即可依照專案內的資料重新分析。
 
 > [!IMPORTANT]
 > 
@@ -170,7 +170,7 @@ pprint(response)
 ```
 
 
-#### 部屬模型
+#### 部署模型
 ```python
 from requests import post
 from pprint import pprint
@@ -198,7 +198,7 @@ pprint(response)
 }
 ```
 
-#### 檢查模型部屬狀態
+#### 檢查模型部署狀態
 
 ```python
 from requests import post
@@ -333,7 +333,7 @@ pprint(response)
 ]
 ```
 
-將以上的 [資料上傳](#上傳資料) 至模型中，並 [部屬模型](#部屬模型)。
+將以上的 [資料上傳](#上傳資料) 至模型中，並 [部署模型](#部署模型)。
 
 NeuroKumoko 會開始分析，基於這份範例資料建立一個 `工作職類` 的分類模型。這個模型可以將輸入的自傳依照 `RD工程師` 與 `行銷專員` 兩種職類標籤做分類。
 

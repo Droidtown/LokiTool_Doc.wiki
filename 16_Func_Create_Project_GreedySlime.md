@@ -50,12 +50,12 @@
 
 資料成功上傳後，會顯示在下面的列表中。
 
-#### 部屬模型
-上傳資料後，按下右側的 `部屬模型`，Loki GreedySlime 便會根據您的資料開始建立分類模型。此時 GreedySlime 會開啟勿擾模式，將專案上鎖，待分析完成後您才可以重新進入。
+#### 部署模型
+上傳資料後，按下右側的 `部署模型`，Loki GreedySlime 便會根據您的資料開始建立分類模型。此時 GreedySlime 會開啟勿擾模式，將專案上鎖，待分析完成後您才可以重新進入。
 
 ![GreedySlime 分析中](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/GreedySlime/GreedySlime_03.png?raw=true)
 
-若您在模型建置完成後有新的資料要上傳，則在上傳完成後再點選一次 `部屬模型`，即可依照專案內的資料重新分析。
+若您在模型建置完成後有新的資料要上傳，則在上傳完成後再點選一次 `部署模型`，即可依照專案內的資料重新分析。
 
 > [!IMPORTANT]
 > 
@@ -169,7 +169,7 @@ pprint(response)
 }
 ```
 
-#### 部屬模型
+#### 部署模型
 ```python
 from requests import post
 from pprint import pprint
@@ -197,7 +197,7 @@ pprint(response)
 }
 ```
 
-#### 檢查模型部屬狀態
+#### 檢查模型部署狀態
 
 ```python
 from requests import post
@@ -311,7 +311,7 @@ pprint(response)
 ]
 ```
 
-[上傳資料](#上傳資料) 至 Loki，並選擇適合的 `分句方法`。以 `國會委員會議紀錄` 為例，選擇 `口語主題分句` 的效果較佳。準備完成之後，便可以開始 [部屬模型](#部屬模型) 了。
+[上傳資料](#上傳資料) 至 Loki，並選擇適合的 `分句方法`。以 `國會委員會議紀錄` 為例，選擇 `口語主題分句` 的效果較佳。準備完成之後，便可以開始 [部署模型](#部署模型) 了。
 
 經過一段時間的分析後，可以看到 GreedySlime 已經自動幫我們將這兩份會議記錄分成 44 個群組了！
 
