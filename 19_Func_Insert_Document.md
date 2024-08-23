@@ -1,4 +1,5 @@
-### 新增大量文件，適用於 `NeuroKumoko(文本分類)` 和 `GreedySlime(文本分群)` 等模型
+### 新增大量文件
+> 適用於 `NeuroKumoko(文本分類)` 和 `GreedySlime(文本分群)` 等模型
 
 不論是NeuroKumoko還是GreedySlimes，都需要上傳文本，才能做後續的文本分類或文本分群。
 
