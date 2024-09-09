@@ -57,22 +57,22 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 
 - [範例步驟](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
 - 使用 Loki 內的 `意圖/句型分析模型` 時，可以設定生成模型，加入LLM，針對每個句型生成特定的回覆格式，自定義輸出。
-  - 導入補充內容([13_Func_Insert_Assistant](https://github.com/Droidtown/LokiTool_Doc/wiki/13_Func_Insert_Assistant))：
+  - 導入補充內容([09_Func_Insert_Assistant](https://github.com/Droidtown/LokiTool_Doc/wiki/13_Func_Insert_Assistant))：
     使用生成模型時，經常會遇到模型不理解專業知識的問題，而導入額外的補充內容可以增加回覆的正確性。
-  - 更新`Prompt`([14_Func_Update_Prompt](https://github.com/Droidtown/LokiTool_Doc/wiki/14_Func_Update_Prompt))：
+  - 更新`Prompt`([10_Func_Update_Prompt](https://github.com/Droidtown/LokiTool_Doc/wiki/14_Func_Update_Prompt))：
     進一步設定`Prompt`，搭配 Assistant 提昇模型表現。
 
 在使用生成模型時，往往需要將一些真實資料帶入至模型中，以確保模型的產出無誤。但是**將資料輸入至 AI 模型**有導致個資外洩的風險！
 此時，可以進一步使用 「Alias 替換別名」 功能。
 - 串接 Alias 功能的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%B8%B2%E6%8E%A5-Alias-%E5%8A%9F%E8%83%BD)
 - Loki 在使用生成模型時，可以套用 Alias 功能，以「別名」取代真實資料送至生成模型，保護使用者的資料隱私：
-  - 更新別名設定([09_Func_Update_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Update_Alias))：
+  - 更新別名設定([11_Func_Update_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Update_Alias))：
         設定一個專案內欲取代的別名。
-  - 預覽別名效果([10_Func_Preview_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Preview_Alias))：
+  - 預覽別名效果([12_Func_Preview_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Preview_Alias))：
         預覽一個專案內已經套用的別名設定。
-  - 使用別名生成回覆([11_Func_Run_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Run_Alias))：
+  - 使用別名生成回覆([13_Func_Run_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Run_Alias))：
         使用別名，將資料輸入至生成模型並得到回覆。
-  - 清空別名([12_Func_Reset_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Reset_Alias))：
+  - 清空別名([14_Func_Reset_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Reset_Alias))：
         清空一個專案內所有別名設定。
 
 #### 2. 長名詞自動偵測
