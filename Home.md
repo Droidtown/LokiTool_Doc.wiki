@@ -25,7 +25,7 @@ Loki 提供了 `意圖/句型分析`模型 與 `文本[分類/分群]`模型，�
 >
 > 使用 Loki，您可以在使用極少量的資料下，有效處理大量的輸入文本，針對不同句型調整開發，並搭配生成式 AI 完善輸出。
 
-## 1. 意圖/句型分析模型
+## 一、 意圖/句型分析模型
 
 執行 NLP 任務時，在不同的知識背景或是應用情境下，即使是相同的語料，也有可能代表截然不同的意義。每一個獨立的 `句型`，在不同的情境上所表達的意思也會大相逕庭。
 
@@ -54,38 +54,36 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
     清空一個專案內的所有自定義辭典。
 
 ### 額外功能
-#### 1. 使用生成模型
+#### 1. 加入生成模型 - 加入 LLM
 
-- 使用生成模型的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
-
-使用 Loki 內的 `意圖/句型分析模型` 時，可以設定生成式模型，針對每個句型生成特定的回覆格式，自定義輸出。
-- 導入補充內容([13_Func_Insert_Assistant](https://github.com/Droidtown/LokiTool_Doc/wiki/13_Func_Insert_Assistant))：
+- [範例步驟](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
+- 使用 Loki 內的 `意圖/句型分析模型` 時，可以設定生成模型，加入LLM，針對每個句型生成特定的回覆格式，自定義輸出。
+  - 導入補充內容([13_Func_Insert_Assistant](https://github.com/Droidtown/LokiTool_Doc/wiki/13_Func_Insert_Assistant))：
     使用生成模型時，經常會遇到模型不理解專業知識的問題，而導入額外的補充內容可以增加回覆的正確性。
-- 更新`Prompt`([14_Func_Update_Prompt](https://github.com/Droidtown/LokiTool_Doc/wiki/14_Func_Update_Prompt))：
+  - 更新`Prompt`([14_Func_Update_Prompt](https://github.com/Droidtown/LokiTool_Doc/wiki/14_Func_Update_Prompt))：
     進一步設定`Prompt`，搭配 Assistant 提昇模型表現。
 
-#### 2. Alias 替換別名
-在使用生成式 AI 時，往往需要將一些真實資料帶入至模型中，以確保模型的產出無誤。但是**將資料輸入至 AI 模型**有導致個資外洩的風險！
+在使用生成模型時，往往需要將一些真實資料帶入至模型中，以確保模型的產出無誤。但是**將資料輸入至 AI 模型**有導致個資外洩的風險！
+此時，可以進一步使用 「Alias 替換別名」 功能。
 - 串接 Alias 功能的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%B8%B2%E6%8E%A5-Alias-%E5%8A%9F%E8%83%BD)
+- Loki 在使用生成模型時，可以套用 Alias 功能，以「別名」取代真實資料送至生成模型，保護使用者的資料隱私：
+  - 更新別名設定([09_Func_Update_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Update_Alias))：
+        設定一個專案內欲取代的別名。
+  - 預覽別名效果([10_Func_Preview_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Preview_Alias))：
+        預覽一個專案內已經套用的別名設定。
+  - 使用別名生成回覆([11_Func_Run_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Run_Alias))：
+        使用別名，將資料輸入至生成模型並得到回覆。
+  - 清空別名([12_Func_Reset_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Reset_Alias))：
+        清空一個專案內所有別名設定。
 
-Loki 在使用生成模型時，可以套用 Alias 功能，以「別名」取代真實資料送至生成模型，保護使用者的資料隱私：
-- 更新別名設定([09_Func_Update_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Update_Alias))：
-    設定一個專案內欲取代的別名。
-- 預覽別名效果([10_Func_Preview_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Preview_Alias))：
-    預覽一個專案內已經套用的別名設定。
-- 使用別名生成回覆([11_Func_Run_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Run_Alias))：
-    使用別名，將資料輸入至生成模型並得到回覆。
-- 清空別名([12_Func_Reset_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Reset_Alias))：
-    清空一個專案內所有別名設定。
-
-#### 3. 長名詞自動偵測
+#### 2. 長名詞自動偵測
 使用 Loki `意圖/句型分析模型` 時，時常會需要使用到自定義辭典，根據情況建立特定的辭典庫。但有一些較為專業性，或是特有名稱等長詞彙，這類名詞通常無法被總結出一個很好的規律，抑或是變化眾多。
 
 這時您便可以使用我們的 `長名詞自動偵測` 功能，自動偵測長名詞並建置自定義辭典中，減少模型出錯與人工校對的成本。
 
 - 長名詞自動偵測的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
 
-## 2. [文本 \[分類/分群\] 模型](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E5%BB%BA%E7%AB%8B%E6%96%87%E6%9C%AC%E7%9A%84%5B%E5%88%86%E9%A1%9E-OR-%E5%88%86%E7%BE%A4%5D%E6%A8%A1%E5%9E%8B)
+## 二、 [文本 \[分類/分群\] 模型](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E5%BB%BA%E7%AB%8B%E6%96%87%E6%9C%AC%E7%9A%84%5B%E5%88%86%E9%A1%9E-OR-%E5%88%86%E7%BE%A4%5D%E6%A8%A1%E5%9E%8B)
 
 在工程上，一批資料在被使用前，必定要經過前處理，整理出每筆資料的屬性，建立分類後才能進一步的做使用。由人工來處理資料，標準不僅會因人而異，也必須要耗費大量的時間和資源。
 
