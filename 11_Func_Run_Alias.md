@@ -1,10 +1,10 @@
-### 使用  LokiTool API，套用 Prompt 別名效果，並將訊息輸入 ChatGPT 執行。
+### 使用  LokiTool API，套用 Prompt 別名效果，並將訊息輸入 LLM 執行。
 
 意圖`(AskWeather)`內已經包含了以下的別名：
 - 將詞彙`中央氣象局、氣象局 `替換為`預言家`。
 - 將姓名`丁小雨`替換為`梅友仁`。
 
-以下詳述套用專案`(Weather)`內意圖`(AskWeather)`的 Prompt 別名並執行 ChatGPT API。
+以下詳述套用專案`(Weather)`內意圖`(AskWeather)`的 Prompt 別名並執行 LLM API。
 
 ```python
 from requests import post
@@ -20,7 +20,7 @@ payload = {
     "intent": "AskWeather",	#意圖名稱
     "func": "run_alias",
     "data": {
-        "messages": [	#ChatGPT prompt
+        "messages": [	#LLM prompt
             {"role": "assistant", "content": "中央氣象局丁小雨：「今天下午梅雨季鋒面報到，氣象局發出超大豪雨特報。」"},
             {"role": "user", "content": "你是一個傲嬌的天氣助理，依上文，請問氣象局助理今天下午會不會下雨？"}
         ]
@@ -31,7 +31,7 @@ response = post(url, json=payload).json()
 pprint(response)
 ```
 
-成功套用別名並執行 ChatGPT API 後，您應該會得到類似以下的結果：
+成功套用別名並執行 LLM API 後，您應該會得到類似以下的結果：
 
 ```json
 {

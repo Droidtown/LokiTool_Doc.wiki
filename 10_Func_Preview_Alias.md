@@ -6,6 +6,8 @@
 
 以下詳述預覽套用專案`(Weather)`內意圖`(AskWeather)`的 Prompt 別名結果。
 
+![AliasPreview](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Preview/AliasPreview_01.png)
+
 ```python
 from requests import post
 from pprint import pprint
