@@ -3,13 +3,12 @@
 LokiTool 為操作 [Loki 網頁介面](https://api.droidtown.co/loki/) 的 API 指令集。所有在 Loki 網頁介面中看到的按鈕，都有相對應的 API 指令可操作。
 使用 LokiTool 提供的指令，管理您在 Loki 上的所有專案與意圖，可以快速地新增大量文本與自定義辭典內容至 Loki 中，建立 `意圖/句型分析模型`、`文本[分類/分群]模型`，並再串接各種應用輸出。
 
-## 開始使用 LokiTool
+## LokiTool 版本：
 Loki 支援 `網頁介面` 與 `Docker` 兩種使用方法，讓您可以在各種環境下呼叫並執行 LokiTool。
 
-### 網頁界面版
+- 網頁界面版
 至 [Loki 網頁界面](https://api.droidtown.co/loki/) 建立帳戶後，即可免費使用線上版的 Loki！
-
-### Docker
+- Docker
 請參考 Articut Docker 內附的說明。
 
 # LokiTool 使用說明
@@ -83,11 +82,28 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 
 - 長名詞自動偵測的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
 
-## 二、 [文本 \[分類/分群\] 模型](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E5%BB%BA%E7%AB%8B%E6%96%87%E6%9C%AC%E7%9A%84%5B%E5%88%86%E9%A1%9E-OR-%E5%88%86%E7%BE%A4%5D%E6%A8%A1%E5%9E%8B)
+## 二、 文本 \[分類/分群\] 模型
 
 在工程上，一批資料在被使用前，必定要經過前處理，整理出每筆資料的屬性，建立分類後才能進一步的做使用。由人工來處理資料，標準不僅會因人而異，也必須要耗費大量的時間和資源。
 
-Loki 可以快速處理大量的文本，分析內容，並依照標籤的有無自動進行文本的 `分類(有標籤)` 或 `分群(無標籤)` 處理。
+Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工標籤)**] 或 [**分群(無人工標籤)**] 的處理。
+**在設定 LLM 以後，針對每一類或每一群，還可分別產生摘要。**
 
-點選標題，了解如何在 Loki 中 建立 `文本 [分類/分群] 模型`。
+Loki 提供 `NeuroKumoko(文本分類)` 以及 `GreedySlime(文本分群)` 等模型產生平台，具「出處回溯」的功能，可提高 AI 的可信任度！
+- `NeuroKumoko` 以「有標籤的文本」為基底，輸入已標記好標籤的資料集建立一個 `文本分類` 模型，讓您可以依自定義的標籤，判斷新文本語意最接近的分類。
+  - 建立一個文本分類專案([15_Func_Create_Project_NeuroKumoko](https://github.com/Droidtown/LokiTool_Doc/wiki/15_Func_Create_Project_NeuroKumoko))
+- `GreedySlime` 以「無標籤的段落」為單位，使用我們的獨家演算法，幫您計算資料集內各句的語意，依據結果將文本自動分段，並將主題意義相近的文本聚攏為一群 (cluster)。
+  - 建立一個文本分群專案([16_Func_Create_Project_GreedySlime](https://github.com/Droidtown/LokiTool_Doc/wiki/16_Func_Create_Project_GreedySlime))
+
+無論使用上述的哪一種模型，您都可以額外設定 `生成式 AI (LLM)` 產生類別內容摘要。
+
+此外，我們的模型支援「以文搜文」：輸入一段與模型資料集相似的內容，以上兩個模型都可以幫您找到內容最相關的幾段文本，保證模型句句屬實，口說有憑。
+
+相較於使用一般的 AI 分類模型，我們提供的解法在保證準確率的同時，還擁有以下的優點：
+- 相對極少量的訓練資料
+- 輸出結果穩定
+- 提供自訂關鍵詞輸入，提高特定文字的權重
+- 可依據文字的 `POS/NER標記` 調整分類關聯性
+
+![Loki 優點](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_0.png?raw=true)
 
