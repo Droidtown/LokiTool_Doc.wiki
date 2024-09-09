@@ -1,4 +1,4 @@
-### 使用 LokiTool API，迅速設定 ChatGpt Prompt 內容，搭配 Assistant 提昇模型表現。
+### 使用 LokiTool API，迅速設定 LLM Prompt 內容，搭配 Assistant 提昇模型表現。
 
 已知 Assistant 內有下列設定：
 ```json
@@ -22,7 +22,7 @@
 ]
 ```
 
-更新以下的 ChatGPT Prompt 設定至專案`(Weather)`內的意圖`(AskWeather)`。
+更新以下的 LLM Prompt 設定至專案`(Weather)`內的意圖`(AskWeather)`。
 
 - Assistant 設定為`{{NAME}}的定義為{{DESC}}`。
 - User 設定為`請依上文擬定5句回覆「{{UTTERANCE}}」的句子`。
@@ -41,7 +41,7 @@ payload = {
     "intent": "AskWeather", #意圖名稱
     "func": "update_prompt",
     "data": {
-        "prompt": { #ChatGPT Prompt
+        "prompt": { #LLM Prompt
             "assistant": "{{NAME}}的定義為{{DESC}}",
             "user": "請依上文擬定5句回覆「{{UTTERANCE}}」的句子。"
         }
