@@ -33,49 +33,51 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 
 ### 基本功能
 要建立一個 Loki 的 `意圖/句型分析模型`，請參考以下的步驟，並點擊標題獲得更詳細的說明：
-1. [創建一個專案(Create_Project_intent)](https://github.com/Droidtown/LokiTool_Doc/wiki/03_Func_Create_Project_intent):
+- 創建一個專案([01_Func_Create_Project_intent](https://github.com/Droidtown/LokiTool_Doc/wiki/01_Func_Create_Project_intent)):
     針對您這次的 NLP 任務建立一個專案，方便區分與管理。
-2. [創建意圖(Create_Intent)](https://github.com/Droidtown/LokiTool_Doc/wiki/04_Func_Create_Intent):
+- 創建意圖([02_Func_Create_Intent](https://github.com/Droidtown/LokiTool_Doc/wiki/02_Func_Create_Intent)):
     將這次任務內出現的句型做劃分，依照目標分別建立意圖。
-3. [輸入句型(Insert_Utterance)](https://github.com/Droidtown/LokiTool_Doc/wiki/06_Func_Insert_Utterance):
+- 輸入句型([03_Func_Insert_Utterance](https://github.com/Droidtown/LokiTool_Doc/wiki/03_Func_Insert_Utterance)):
     把句型建立至模型中，處理各式各樣可能的輸入。
-4. [更新自定義辭典(Update_Userdefined)](https://github.com/Droidtown/LokiTool_Doc/wiki/07_Func_Update_Userdefined):
+- 更新自定義辭典([04_Func_Update_Userdefined](https://github.com/Droidtown/LokiTool_Doc/wiki/04_Func_Update_Userdefined)):
     把句型建立至模型中，處理各式各樣可能的輸入。
 
 
 以下的說明可以讓您檢查、調整或刪除 `意圖/句型分析模型` 的內容：
-- [獲取專案資訊(Get_Info)](https://github.com/Droidtown/LokiTool_Doc/wiki/01_Func_Get_Info):
+- 獲取專案資訊([05_Func_Get_Info](https://github.com/Droidtown/LokiTool_Doc/wiki/05_Func_Get_Info)):
     獲得一個專案內所有意圖中的句型。
-- [獲取句型(Get_Utterance)](https://github.com/Droidtown/LokiTool_Doc/wiki/02_Func_Get_Utterance):
+- 獲取句型([06_Func_Get_Utterance](https://github.com/Droidtown/LokiTool_Doc/wiki/06_Func_Get_Utterance)):
     獲得專案內一個指定意圖中的句型。
-- [檢查句型(Match_Utterance)](https://github.com/Droidtown/LokiTool_Doc/wiki/05_Func_Match_Utterance):
+- 檢查句型([07_Func_Match_Utterance](https://github.com/Droidtown/LokiTool_Doc/wiki/07_Func_Match_Utterance)):
     獲得一個專案內所有意圖中的句型。
-- [清空自定義辭典(Reset_Userdefined)](https://github.com/Droidtown/LokiTool_Doc/wiki/08_Func_Reset_Userdefined):
+- 清空自定義辭典([08_Func_Reset_Userdefined](https://github.com/Droidtown/LokiTool_Doc/wiki/08_Func_Reset_Userdefined)):
     清空一個專案內的所有自定義辭典。
 
 ### 額外功能
-#### [使用生成模型](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
+#### 1. 使用生成模型
 使用 Loki 內的 `意圖/句型分析模型` 時，可以設定生成式模型，針對每個句型生成特定的回覆格式，自定義輸出。
+- 使用生成模型的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
 
-#### [Alias 替換別名](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%B8%B2%E6%8E%A5-Alias-%E5%8A%9F%E8%83%BD)
-在使用生成式 AI 時，往往需要將一些真實資料帶入至模型中，以確保模型的產出無誤。但是 `將資料輸入至 AI 模型` 有導致個資外洩的風險！
+#### 2. Alias 替換別名
+在使用生成式 AI 時，往往需要將一些真實資料帶入至模型中，以確保模型的產出無誤。但是**將資料輸入至 AI 模型**有導致個資外洩的風險！
+- 串接 Alias 功能的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%B8%B2%E6%8E%A5-Alias-%E5%8A%9F%E8%83%BD)
 
 Loki 在使用生成模型時，可以套用 Alias 功能，以「別名」取代真實資料送至生成模型，保護使用者的資料隱私：
-- [更新別名設定(Update_Alias)](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Update_Alias):
+- 更新別名設定([09_Func_Update_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Update_Alias)):
     設定一個專案內欲取代的別名。
-- [預覽別名效果(Preview_Alias)](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Preview_Alias):
+- 預覽別名效果([10_Func_Preview_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Preview_Alias)):
     預覽一個專案內已經套用的別名設定。
-- [使用別名生成回覆(Run_Alias)](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Run_Alias):
+- 使用別名生成回覆([11_Func_Run_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Run_Alias)):
     使用別名，將資料輸入至生成模型並得到回覆。
-- [清空別名(Reset_Alias)](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Reset_Alias):
+- 清空別名([12_Func_Reset_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Reset_Alias)):
     清空一個專案內所有別名設定。
 
-#### [長名詞自動偵測](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
-
+#### 3. 長名詞自動偵測
 使用 Loki `意圖/句型分析模型` 時，時常會需要使用到自定義辭典，根據情況建立特定的辭典庫。但有一些較為專業性，或是特有名稱等長詞彙，這類名詞通常無法被總詰出一個很好的規律，抑或是變化眾多。
 
 這時您便可以使用我們的 `長名詞自動偵測` 功能，自動偵測長名詞並建置自定義辭典中，減少模型出錯與人工校對的成本。
 
+- 長名詞自動偵測的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
 
 ## 2. [文本 \[分類/分群\] 模型](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E5%BB%BA%E7%AB%8B%E6%96%87%E6%9C%AC%E7%9A%84%5B%E5%88%86%E9%A1%9E-OR-%E5%88%86%E7%BE%A4%5D%E6%A8%A1%E5%9E%8B)
 
