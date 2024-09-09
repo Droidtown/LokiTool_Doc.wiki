@@ -33,24 +33,24 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 
 ### 基本功能
 要建立一個 Loki 的 `意圖/句型分析模型`，請參考以下的步驟，並點擊標題獲得更詳細的說明：
-- 創建一個專案([01_Func_Create_Project_intent](https://github.com/Droidtown/LokiTool_Doc/wiki/01_Func_Create_Project_intent)):
+- 創建一個專案([01_Func_Create_Project_intent](https://github.com/Droidtown/LokiTool_Doc/wiki/01_Func_Create_Project_intent))：
     針對您這次的 NLP 任務建立一個專案，方便區分與管理。
-- 創建意圖([02_Func_Create_Intent](https://github.com/Droidtown/LokiTool_Doc/wiki/02_Func_Create_Intent)):
+- 創建意圖([02_Func_Create_Intent](https://github.com/Droidtown/LokiTool_Doc/wiki/02_Func_Create_Intent))：
     將這次任務內出現的句型做劃分，依照目標分別建立意圖。
-- 輸入句型([03_Func_Insert_Utterance](https://github.com/Droidtown/LokiTool_Doc/wiki/03_Func_Insert_Utterance)):
+- 輸入句型([03_Func_Insert_Utterance](https://github.com/Droidtown/LokiTool_Doc/wiki/03_Func_Insert_Utterance))：
     把句型建立至模型中，處理各式各樣可能的輸入。
-- 更新自定義辭典([04_Func_Update_Userdefined](https://github.com/Droidtown/LokiTool_Doc/wiki/04_Func_Update_Userdefined)):
+- 更新自定義辭典([04_Func_Update_Userdefined](https://github.com/Droidtown/LokiTool_Doc/wiki/04_Func_Update_Userdefined))：
     把句型建立至模型中，處理各式各樣可能的輸入。
 
 
 以下的說明可以讓您檢查、調整或刪除 `意圖/句型分析模型` 的內容：
-- 獲取專案資訊([05_Func_Get_Info](https://github.com/Droidtown/LokiTool_Doc/wiki/05_Func_Get_Info)):
+- 獲取專案資訊([05_Func_Get_Info](https://github.com/Droidtown/LokiTool_Doc/wiki/05_Func_Get_Info))：
     獲得一個專案內所有意圖中的句型。
-- 獲取句型([06_Func_Get_Utterance](https://github.com/Droidtown/LokiTool_Doc/wiki/06_Func_Get_Utterance)):
+- 獲取句型([06_Func_Get_Utterance](https://github.com/Droidtown/LokiTool_Doc/wiki/06_Func_Get_Utterance))：
     獲得專案內一個指定意圖中的句型。
-- 檢查句型([07_Func_Match_Utterance](https://github.com/Droidtown/LokiTool_Doc/wiki/07_Func_Match_Utterance)):
+- 檢查句型([07_Func_Match_Utterance](https://github.com/Droidtown/LokiTool_Doc/wiki/07_Func_Match_Utterance))：
     獲得一個專案內所有意圖中的句型。
-- 清空自定義辭典([08_Func_Reset_Userdefined](https://github.com/Droidtown/LokiTool_Doc/wiki/08_Func_Reset_Userdefined)):
+- 清空自定義辭典([08_Func_Reset_Userdefined](https://github.com/Droidtown/LokiTool_Doc/wiki/08_Func_Reset_Userdefined))：
     清空一個專案內的所有自定義辭典。
 
 ### 額外功能
@@ -59,9 +59,9 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 - 使用生成模型的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
 
 使用 Loki 內的 `意圖/句型分析模型` 時，可以設定生成式模型，針對每個句型生成特定的回覆格式，自定義輸出。
-- 導入補充內容([13_Func_Insert_Assistant](https://github.com/Droidtown/LokiTool_Doc/wiki/13_Func_Insert_Assistant))
+- 導入補充內容([13_Func_Insert_Assistant](https://github.com/Droidtown/LokiTool_Doc/wiki/13_Func_Insert_Assistant))：
     使用生成模型時，經常會遇到模型不理解專業知識的問題，而導入額外的補充內容可以增加回覆的正確性。
-- 更新`Prompt`([14_Func_Update_Prompt](https://github.com/Droidtown/LokiTool_Doc/wiki/14_Func_Update_Prompt))
+- 更新`Prompt`([14_Func_Update_Prompt](https://github.com/Droidtown/LokiTool_Doc/wiki/14_Func_Update_Prompt))：
     進一步設定`Prompt`，搭配 Assistant 提昇模型表現。
 
 #### 2. Alias 替換別名
@@ -69,13 +69,13 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 - 串接 Alias 功能的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%B8%B2%E6%8E%A5-Alias-%E5%8A%9F%E8%83%BD)
 
 Loki 在使用生成模型時，可以套用 Alias 功能，以「別名」取代真實資料送至生成模型，保護使用者的資料隱私：
-- 更新別名設定([09_Func_Update_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Update_Alias)):
+- 更新別名設定([09_Func_Update_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Update_Alias))：
     設定一個專案內欲取代的別名。
-- 預覽別名效果([10_Func_Preview_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Preview_Alias)):
+- 預覽別名效果([10_Func_Preview_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Preview_Alias))：
     預覽一個專案內已經套用的別名設定。
-- 使用別名生成回覆([11_Func_Run_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Run_Alias)):
+- 使用別名生成回覆([11_Func_Run_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Run_Alias))：
     使用別名，將資料輸入至生成模型並得到回覆。
-- 清空別名([12_Func_Reset_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Reset_Alias)):
+- 清空別名([12_Func_Reset_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Reset_Alias))：
     清空一個專案內所有別名設定。
 
 #### 3. 長名詞自動偵測
