@@ -21,6 +21,8 @@
 
 [2.2 Docker版 API](#docker版-api)
 
+---
+
 ### 在 Loki 網頁界面設定生成模型
 
 #### 線上版
@@ -51,6 +53,7 @@
 
     您可以在 NeuroKumoko 與 GreedySlime 內自訂 prompt，提高回覆的彈性。
 
+---
 
 ### 在 Loki Tool API 設定生成模型
 
