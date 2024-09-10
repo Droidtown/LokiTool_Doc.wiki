@@ -88,11 +88,11 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工標籤)**] 或 [**分群(無人工標籤)**] 的處理，即 `NeuroKumoko(文本分類)` 以及 `GreedySlime(文本分群)` 等模型產生平台，具「出處回溯」的功能，可提高 AI 的可信任度！
 **另外，在設定 LLM 以後，針對每一類或每一群，還可分別產生摘要。**
 
-### NeuroKumoko(文本分類)
+### 1. NeuroKumoko(文本分類)
 `NeuroKumoko` 以「有標籤的文本」為基底，輸入已標記好標籤的資料集建立一個 `文本分類` 模型，讓您可以依自定義的標籤，判斷新文本語意最接近的分類。
 
 - 建立一個文本分類專案([16_Func_Create_Project_NeuroKumoko](https://github.com/Droidtown/LokiTool_Doc/wiki/16_Func_Create_Project_NeuroKumoko))：
-    針對您這次的文本分類任務建立一個專案，方便區分與管理。
+    針對您的文本分類任務建立一個專案，方便區分與管理。
 - 上傳所需文本([18_Func_Insert_Document](https://github.com/Droidtown/LokiTool_Doc/wiki/18_Func_Insert_Document))：
     上傳您文本分類任務的文本。
 - 部署文本分類模型([19_Func_Deploy_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/19_Func_Deploy_Model))：
@@ -104,11 +104,11 @@ Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工�
 - 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))：
     選擇欲使用之生成模型。
 
-### GreedySlime(文本分群)
+### 2. GreedySlime(文本分群)
 `GreedySlime` 以「無標籤的段落」為單位，使用我們的獨家演算法，幫您計算資料集內各句的語意，依據結果將文本自動分段，並將主題意義相近的文本聚攏為一群 (cluster)。
 
 - 建立一個文本分群專案([17_Func_Create_Project_GreedySlime](https://github.com/Droidtown/LokiTool_Doc/wiki/17_Func_Create_Project_GreedySlime))：
-    針對您這次的文本分群任務建立一個專案，方便區分與管理。
+    針對您的文本分群任務建立一個專案，方便區分與管理。
 - 上傳所需文本([18_Func_Insert_Document](https://github.com/Droidtown/LokiTool_Doc/wiki/18_Func_Insert_Document))：
     上傳您文本分群任務的文本
 - 部署文本分群模型([19_Func_Deploy_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/19_Func_Deploy_Model))：
