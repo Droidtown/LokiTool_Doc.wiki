@@ -12,10 +12,13 @@
 [1. 在 Loki 網頁界面設定生成模型](#在-loki-網頁界面設定生成模型)
 
 [1.1 線上版](#線上版)
+
 [1.2 Docker版](#docker版)
 
 [2. 在 loki tool api 設定生成模型](#在-loki-tool-api-設定生成模型)
+
 [2.1 線上版 API](#線上版-api)
+
 [2.2 Docker版 API](#docker版-api)
 
 ### 在 Loki 網頁界面設定生成模型
