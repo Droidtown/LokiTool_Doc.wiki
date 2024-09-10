@@ -3,7 +3,7 @@
 LokiTool 為操作 [Loki 網頁介面](https://api.droidtown.co/loki/) 的 API 指令集。所有在 Loki 網頁介面中看到的按鈕，都有相對應的 API 指令可操作。
 使用 LokiTool 提供的指令，管理您在 Loki 上的所有專案與意圖，可以快速地新增大量文本與自定義辭典內容至 Loki 中，建立 `意圖/句型分析模型`、`文本[分類/分群]模型`，並再串接各種應用輸出。
 
-## LokiTool 版本：
+## LokiTool 版本
 Loki 支援 `網頁介面` 與 `Docker` 兩種使用方法，讓您可以在各種環境下呼叫並執行 LokiTool。
 
 - 網頁界面版
