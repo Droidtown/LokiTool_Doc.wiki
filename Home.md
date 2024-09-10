@@ -123,7 +123,7 @@ Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工�
     部署模型並分群文本。
 - 取得文本分群模型部署狀態([20_Func_Check_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/20_Func_Check_Model))：
     取得文本分群模型部署狀態 `分析中`/`分析完成` 。
-- 取得模型內各文本的來源出處([21_Func_Get_Source](https://github.com/Droidtown/LokiTool_Doc/wiki/21_Func_Get_Source))：
+- 取得文本的來源([21_Func_Get_Source](https://github.com/Droidtown/LokiTool_Doc/wiki/21_Func_Get_Source))：取得 GreedySlime 模型內各文本的來源出處
 
 如果您想讓 LLM 祝您一臂之力，產生文章摘要，您可以額外設定：
 - 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))：
