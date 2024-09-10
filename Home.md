@@ -32,7 +32,7 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 
 ### 基本功能
 要建立一個 Loki 的 `意圖/句型分析模型`，請參考以下的步驟，並點擊標題獲得更詳細的說明：
-- 創建一個專案([01_Func_Create_Project_intent](https://github.com/Droidtown/LokiTool_Doc/wiki/01_Func_Create_Project_intent))：
+- 創建一個專案([01_Func_Create_Project_Intent](https://github.com/Droidtown/LokiTool_Doc/wiki/01_Func_Create_Project_Intent))：
     針對您這次的 NLP 任務建立一個專案，方便區分與管理。
 - 創建意圖([02_Func_Create_Intent](https://github.com/Droidtown/LokiTool_Doc/wiki/02_Func_Create_Intent))：
     將這次任務內出現的句型做劃分，依照目標分別建立意圖。
