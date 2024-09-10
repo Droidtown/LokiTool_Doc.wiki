@@ -85,20 +85,44 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 ## 二、 文本 \[分類/分群\] 模型
 
 在工程上，一批資料在被使用前，必定要經過前處理，整理出每筆資料的屬性，建立分類後才能進一步的做使用。由人工來處理資料，標準不僅會因人而異，也必須要耗費大量的時間和資源。
+Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工標籤)**] 或 [**分群(無人工標籤)**] 的處理，即 `NeuroKumoko(文本分類)` 以及 `GreedySlime(文本分群)` 等模型產生平台，具「出處回溯」的功能，可提高 AI 的可信任度！
+**另外，在設定 LLM 以後，針對每一類或每一群，還可分別產生摘要。**
 
-Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工標籤)**] 或 [**分群(無人工標籤)**] 的處理。
+### NeuroKumoko(文本分類)
+`NeuroKumoko` 以「有標籤的文本」為基底，輸入已標記好標籤的資料集建立一個 `文本分類` 模型，讓您可以依自定義的標籤，判斷新文本語意最接近的分類。
 
-**在設定 LLM 以後，針對每一類或每一群，還可分別產生摘要。**
+- 建立一個文本分類專案([16_Func_Create_Project_NeuroKumoko](https://github.com/Droidtown/LokiTool_Doc/wiki/16_Func_Create_Project_NeuroKumoko))：
+    針對您這次的文本分類任務建立一個專案，方便區分與管理。
+- 上傳所需文本([18_Func_Insert_Document](https://github.com/Droidtown/LokiTool_Doc/wiki/18_Func_Insert_Document))：
+    上傳您文本分類任務的文本。
+- 部署文本分類模型([19_Func_Deploy_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/19_Func_Deploy_Model))：
+    部署模型並分類文本。
+- 取得文本分類模型部署狀態([20_Func_Check_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/20_Func_Check_Model))：
+    取得文本分類模型部署狀態 `分析中`/`分析完成` 。
+
+如果您想讓 LLM 祝您一臂之力，產生文章摘要，您可以額外設定：
 - 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))：
     選擇欲使用之生成模型。
 
-Loki 提供 `NeuroKumoko(文本分類)` 以及 `GreedySlime(文本分群)` 等模型產生平台，具「出處回溯」的功能，可提高 AI 的可信任度！
-- `NeuroKumoko` 以「有標籤的文本」為基底，輸入已標記好標籤的資料集建立一個 `文本分類` 模型，讓您可以依自定義的標籤，判斷新文本語意最接近的分類。
-  - 建立一個文本分類專案([16_Func_Create_Project_NeuroKumoko](https://github.com/Droidtown/LokiTool_Doc/wiki/16_Func_Create_Project_NeuroKumoko))
-- `GreedySlime` 以「無標籤的段落」為單位，使用我們的獨家演算法，幫您計算資料集內各句的語意，依據結果將文本自動分段，並將主題意義相近的文本聚攏為一群 (cluster)。
-  - 建立一個文本分群專案([17_Func_Create_Project_GreedySlime](https://github.com/Droidtown/LokiTool_Doc/wiki/17_Func_Create_Project_GreedySlime))
+### GreedySlime(文本分群)
+`GreedySlime` 以「無標籤的段落」為單位，使用我們的獨家演算法，幫您計算資料集內各句的語意，依據結果將文本自動分段，並將主題意義相近的文本聚攏為一群 (cluster)。
 
-此外，我們的模型支援「以文搜文」：輸入一段與模型資料集相似的內容，以上兩個模型都可以幫您找到內容最相關的幾段文本，保證模型句句屬實，口說有憑。
+- 建立一個文本分群專案([17_Func_Create_Project_GreedySlime](https://github.com/Droidtown/LokiTool_Doc/wiki/17_Func_Create_Project_GreedySlime))：
+    針對您這次的文本分群任務建立一個專案，方便區分與管理。
+- 上傳所需文本([18_Func_Insert_Document](https://github.com/Droidtown/LokiTool_Doc/wiki/18_Func_Insert_Document))：
+    上傳您文本分群任務的文本
+- 部署文本分群模型([19_Func_Deploy_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/19_Func_Deploy_Model))：
+    部署模型並分群文本。
+- 取得文本分類模型部署狀態([20_Func_Check_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/20_Func_Check_Model))：
+    取得文本分類模型部署狀態 `分析中`/`分析完成` 。
+- 取得模型內各文本的來源出處([21_Func_Get_Source](https://github.com/Droidtown/LokiTool_Doc/wiki/21_Func_Get_Source))：
+
+如果您想讓 LLM 祝您一臂之力，產生文章摘要，您可以額外設定：
+- 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))：
+    選擇欲使用之生成模型。
+
+### 優勢：高準確率與穩定輸出的新選擇
+我們的模型支援「以文搜文」：輸入一段與模型資料集相似的內容，以上兩個模型都可以幫您找到內容最相關的幾段文本，保證模型句句屬實，口說有憑。
 
 相較於使用一般的 AI 分類模型，我們提供的解法在保證準確率的同時，還擁有以下的優點：
 - 相對極少量的訓練資料
