@@ -56,8 +56,9 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 #### 1. 加入生成模型 - 加入 LLM
 
 - 使用 Loki 內的 `意圖/句型分析模型` 時，可以設定生成模型，加入LLM，針對每個句型生成特定的回覆格式，自定義輸出。
-- 使用LLM搭配意圖/句型分析模型[場景示範](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
-  - 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))
+- 使用LLM搭配`意圖/句型分析模型`之[場景示範](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
+  - 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))：
+    選擇欲使用之生成模型。
   - 導入補充內容([10_Func_Insert_Assistant](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Insert_Assistant))：
     使用生成模型時，經常會遇到模型不理解專業知識的問題，而導入額外的補充內容可以增加回覆的正確性。
   - 更新`Prompt`([11_Func_Update_Prompt](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Update_Prompt))：
@@ -78,10 +79,7 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
         清空一個專案內所有別名設定。
 
 #### 2. 長名詞自動偵測
-使用 Loki `意圖/句型分析模型` 時，時常會需要使用到自定義辭典，根據情況建立特定的辭典庫。但有一些較為專業性，或是特有名稱等長詞彙，這類名詞通常無法被總結出一個很好的規律，抑或是變化眾多。
-
-這時您便可以使用我們的 `長名詞自動偵測` 功能，自動偵測長名詞並建置自定義辭典中，減少模型出錯與人工校對的成本。
-
+- 使用 Loki `意圖/句型分析模型` 時，時常會需要使用到自定義辭典，根據情況建立特定的辭典庫。但有一些較為專業性，或是特有名稱等長詞彙，這類名詞通常無法被總結出一個很好的規律，抑或是變化眾多。這時您便可以使用我們的 `長名詞自動偵測` 功能，自動偵測長名詞並建置自定義辭典中，減少模型出錯與人工校對的成本。
 - 長名詞自動偵測的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
 
 ## 二、 文本 \[分類/分群\] 模型
@@ -91,7 +89,8 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工標籤)**] 或 [**分群(無人工標籤)**] 的處理。
 
 **在設定 LLM 以後，針對每一類或每一群，還可分別產生摘要。**
-- 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))
+- 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))：
+    選擇欲使用之生成模型。
 
 Loki 提供 `NeuroKumoko(文本分類)` 以及 `GreedySlime(文本分群)` 等模型產生平台，具「出處回溯」的功能，可提高 AI 的可信任度！
 - `NeuroKumoko` 以「有標籤的文本」為基底，輸入已標記好標籤的資料集建立一個 `文本分類` 模型，讓您可以依自定義的標籤，判斷新文本語意最接近的分類。
