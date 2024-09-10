@@ -89,16 +89,18 @@ Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工�
 **另外，在設定 LLM 以後，針對每一類或每一群，還可分別產生摘要。**
 
 ### 1. NeuroKumoko(文本分類)
+在建立一套分類模型的過程中，「資料」是其中最為重要的一環。好的資料不僅能讓您在建立模型時事半功倍，也能保證模型的輸出表現。
+若您擁有已標記完成的資料集，NeuroKumoko 可以依照您給定的標籤建立資料模型。當輸入新文本時，此模型可判斷該文本所屬標籤，並生成該分類的大綱。
 `NeuroKumoko` 以「有標籤的文本」為基底，輸入已標記好標籤的資料集建立一個 `文本分類` 模型，讓您可以依自定義的標籤，判斷新文本語意最接近的分類。
-
-- 建立一個文本分類專案([16_Func_Create_Project_NeuroKumoko](https://github.com/Droidtown/LokiTool_Doc/wiki/16_Func_Create_Project_NeuroKumoko))：
-    針對您的文本分類任務建立一個專案，方便區分與管理。
-- 上傳所需文本([18_Func_Insert_Document](https://github.com/Droidtown/LokiTool_Doc/wiki/18_Func_Insert_Document))：
-    上傳您文本分類任務的文本。
-- 部署文本分類模型([19_Func_Deploy_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/19_Func_Deploy_Model))：
-    部署模型並分類文本。
-- 取得文本分類模型部署狀態([20_Func_Check_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/20_Func_Check_Model))：
-    取得文本分類模型部署狀態 `分析中`/`分析完成` 。
+- NeuroKumoko專案範例
+  - 建立一個文本分類專案([16_Func_Create_Project_NeuroKumoko](https://github.com/Droidtown/LokiTool_Doc/wiki/16_Func_Create_Project_NeuroKumoko))：
+      針對您的文本分類任務建立一個專案，方便區分與管理。
+  - 上傳所需文本([18_Func_Insert_Document](https://github.com/Droidtown/LokiTool_Doc/wiki/18_Func_Insert_Document))：
+      上傳您文本分類任務的文本。
+  - 部署文本分類模型([19_Func_Deploy_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/19_Func_Deploy_Model))：
+      部署模型並分類文本。
+  - 取得文本分類模型部署狀態([20_Func_Check_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/20_Func_Check_Model))：
+      取得文本分類模型部署狀態 `分析中`/`分析完成` 。
 
 如果您想讓 LLM 祝您一臂之力，產生文章摘要，您可以額外設定：
 - 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))：
