@@ -91,23 +91,29 @@ Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工�
 ### 1. NeuroKumoko(文本分類)
 在建立一套分類模型的過程中，「資料」是其中最為重要的一環。好的資料不僅能讓您在建立模型時事半功倍，也能保證模型的輸出表現。
 若您擁有已標記完成的資料集，NeuroKumoko 可以依照您給定的標籤建立資料模型。當輸入新文本時，此模型可判斷該文本所屬標籤，並生成該分類的大綱。
+
+- NeuroKumoko專案[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_NeuroKumoko%E5%B0%88%E6%A1%88)
+
 `NeuroKumoko` 以「有標籤的文本」為基底，輸入已標記好標籤的資料集建立一個 `文本分類` 模型，讓您可以依自定義的標籤，判斷新文本語意最接近的分類。
-- NeuroKumoko專案範例
-  - 建立一個文本分類專案([16_Func_Create_Project_NeuroKumoko](https://github.com/Droidtown/LokiTool_Doc/wiki/16_Func_Create_Project_NeuroKumoko))：
-      針對您的文本分類任務建立一個專案，方便區分與管理。
-  - 上傳所需文本([18_Func_Insert_Document](https://github.com/Droidtown/LokiTool_Doc/wiki/18_Func_Insert_Document))：
-      上傳您文本分類任務的文本。
-  - 部署文本分類模型([19_Func_Deploy_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/19_Func_Deploy_Model))：
-      部署模型並分類文本。
-  - 取得文本分類模型部署狀態([20_Func_Check_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/20_Func_Check_Model))：
-      取得文本分類模型部署狀態 `分析中`/`分析完成` 。
+- 建立一個文本分類專案([16_Func_Create_Project_NeuroKumoko](https://github.com/Droidtown/LokiTool_Doc/wiki/16_Func_Create_Project_NeuroKumoko))：
+    針對您的文本分類任務建立一個專案，方便區分與管理。
+- 上傳所需文本([18_Func_Insert_Document](https://github.com/Droidtown/LokiTool_Doc/wiki/18_Func_Insert_Document))：
+    上傳您文本分類任務的文本。
+- 部署文本分類模型([19_Func_Deploy_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/19_Func_Deploy_Model))：
+    部署模型並分類文本。
+- 取得文本分類模型部署狀態([20_Func_Check_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/20_Func_Check_Model))：
+    取得文本分類模型部署狀態 `分析中`/`分析完成` 。
 
 如果您想讓 LLM 祝您一臂之力，產生文章摘要，您可以額外設定：
 - 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))：
     選擇欲使用之生成模型。
 
 ### 2. GreedySlime(文本分群)
-`GreedySlime` 以「無標籤的段落」為單位，使用我們的獨家演算法，幫您計算資料集內各句的語意，依據結果將文本自動分段，並將主題意義相近的文本聚攏為一群 (cluster)。
+若您僅擁有未經分類的資料集，GreedySlime 可以幫您整理資料，依照文本內容做分群。
+
+- GreedySlime專案範例
+
+`GreedySlime` 以「無標籤的段落」為單位，使用我們的獨家演算法，幫您計算資料集內各句的語意，依據結果將文本自動分段，並將主題意義相近的文本聚攏為一群 (cluster)。輸入新文本時，此模型可判斷該文本所屬群組，並生成該群之大綱。
 
 - 建立一個文本分群專案([17_Func_Create_Project_GreedySlime](https://github.com/Droidtown/LokiTool_Doc/wiki/17_Func_Create_Project_GreedySlime))：
     針對您的文本分群任務建立一個專案，方便區分與管理。
