@@ -121,8 +121,8 @@ Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工�
     上傳您文本分群任務的文本
 - 部署文本分群模型([19_Func_Deploy_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/19_Func_Deploy_Model))：
     部署模型並分群文本。
-- 取得文本分類模型部署狀態([20_Func_Check_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/20_Func_Check_Model))：
-    取得文本分類模型部署狀態 `分析中`/`分析完成` 。
+- 取得文本分群模型部署狀態([20_Func_Check_Model](https://github.com/Droidtown/LokiTool_Doc/wiki/20_Func_Check_Model))：
+    取得文本分群模型部署狀態 `分析中`/`分析完成` 。
 - 取得模型內各文本的來源出處([21_Func_Get_Source](https://github.com/Droidtown/LokiTool_Doc/wiki/21_Func_Get_Source))：
 
 如果您想讓 LLM 祝您一臂之力，產生文章摘要，您可以額外設定：
