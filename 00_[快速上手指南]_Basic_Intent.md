@@ -1,5 +1,3 @@
-### Basic_Intent 快速上手指南
-
 ### 登入 Loki ###
 
 在 [https://api.droidtown.co/loki/](https://api.droidtown.co/loki/) 登入開始使用`Loki`。
