@@ -1,44 +1,44 @@
 1. 進入`[專案]`後點擊`[建立進階意圖]`。
 
-  ![建立意圖](/images/Loki_img_advanced01.png)
+  ![建立意圖](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced01.png)
 
 2. 輸入意圖名稱 (僅接受英文 \[a-z, A-Z\]、數字 \[0-9\] 和底線 \[_\])，點擊`[建立意圖]`。
 
-  ![意圖名稱](/images/Loki_img_advanced02.png)
+  ![意圖名稱](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced02.png)
 
 3. 若有`自定義詞彙`，可以自行新增；若無，則進入下一步。
 
-  ![自定義詞彙](/images/Loki_img04.png)
+  ![自定義詞彙](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img04.png)
 
 4. 輸入意圖文句後點擊 `[分析]` ，系統會賦予預設的正規表達式 (Regex)，根據需求自行調整，最後點擊 `[檢驗]` 驗證正規表達式 (Regex) 是否適用於意圖文句。
 
   範例如下：
 
    - 筆者輸入的「一百美元可以兌換台幣多少」的句子，點選`[分析]`鈕後出現了相對應的正規表達式(Regex)
-    ![原始範例](/images/Loki_img09.png)
+    ![原始範例](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img09.png)
    - 接下來，筆者希望可以抓出在這個句子結構中的「一百美元」、「台幣」，以便在後續寫程式的時候加以利用。
      - 抓「一百美元」：將`一百美元`的部分替換成`任意字詞`，在Regex中以`[^<]+`表示，並加上`()`成為`([^<]+)`待後續講解。
-      ![抓錢](/images/Loki_img_advanced04_100$.gif)
+      ![抓錢](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced04_100$.gif)
      - 抓「台幣」：將`台幣`的部分替換成`任意字詞`，在Regex中以`[^<]+`表示，並加上`()`成為`([^<]+)`待後續講解。
-      ![抓幣種](/images/Loki_img_advanced04_coin.gif)
+      ![抓幣種](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced04_coin.gif)
    - 然後，筆者希望可以擴建這個句子結構，因為在使用這個句子結構時，動詞不一定會使用`兌換`，可能還會出現`換`、`兌現`、`折兌`、`換錢`、`收兌`、`換領`、`兌領`這些動詞。
       實作上：將`兌換`的部分用`()`框起，並將可能的動詞們填入`()`中，中間使用`|`隔開。
-        ![換動詞](/images/Loki_img_advanced04_verb.gif)
+        ![換動詞](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced04_verb.gif)
    - 最後，點擊`[檢驗]`驗證正規表達式是否匹配原句，若右上方出現`比對成功`，那就沒問題囉！
-        ![換動詞](/images/Loki_img_advanced04_finished.png)
+        ![換動詞](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced04_finished.png)
        **關於Regex，若想進一步學習或者發現自己有不足之處，可以跟著[Regex 教學資源](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%AD%B8%E7%BF%92%E8%B3%87%E6%BA%90%5D_Regex)學習。**
 
 5. 輸入版本號，點擊`[佈署模型]`。
 
-  ![佈署模型](/images/Loki_img10.png)
+  ![佈署模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img10.png)
 6. 輸入文句點擊`[意圖分析]`，測試意圖文句，確認是否有偵測到`意圖`。
 
-  ![測試意圖](/images/Loki_img_advanced06.png)
+  ![測試意圖](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced06.png)
 
 7. 重複 4 至 5 步驟，直到全部訓練的文句皆可偵測其`意圖`。
 8. 回到 Loki 首頁，點擊`[下載範本]`後選擇程式語言 (如：Python) 開始下載。
 
-![下載範本](/images/Loki_img17.png)
+![下載範本](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img17.png)
 
 解壓縮 .zip 檔案。檔案目錄結構如下：
 ```
@@ -56,7 +56,7 @@
 ```
 9. 確認`account.info`檔案，是否正確填上`USERNAME (使用者帳號)`和`LOKI_KEY (專案金鑰)`。
 
-    ![Loki_參數](/images/Loki_parameters.png)
+    ![Loki_參數](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_parameters.png)
 
 10. 進到`專案名稱.py`，可以看到許多已編寫好的程式，您只需要關注：。  
 
@@ -101,10 +101,10 @@ def testIntent():
 在步驟4中我們只設定了一句意圖文句，即`一百美元可以兌換台幣多少`，所以`testIntent`中的`inputLIST`中只有這一句。
 
 13. 接著我們進到 main block 中，一開始跑了`testIntent`，我們如果直接執行這支`專案名稱.py`，可以看到以下截圖：
-    ![Advanced_test](/images/Loki_img_advanced13.png)
+    ![Advanced_test](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced13.png)
     可以看到每個測試的句子都有正確進到所屬的意圖文句中。
     繼續看後面的程式：
-    ![mainBlock](/images/Loki_img_basic14-3.png)
+    ![mainBlock](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic14-3.png)
 
 - `filterLIST`、`splitLIST`和`refDICT`是`execLoki`**可能**會用到的參數：
   - `filterLIST`**指定要比對的意圖**。可以是空的，寫成`filterLIST = []`；也可以直接指定意圖，在這個例子中就會寫成`filterLIST = ['Exchange']`的形式。
@@ -127,7 +127,7 @@ def testIntent():
 
 14. 在`intent/Loki_Intent.py`檔案，開始編譯意圖語意的計算方法。
 
-    ![start](/images/Loki_img_advanced14.png)
+    ![start](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced14.png)
 
 #### 釐清：進階意圖的使用，和基本意圖不太一樣。
 
@@ -146,15 +146,15 @@ def testIntent():
 透過觀察，發現基本意圖中的 utterance ，有些部分是用`[]`括起來的，這些被`[]`括起來的元素會按照順序存到`args[]`之中，可做進一步的利用。而進階意圖中沒有括號，那我們要如何取出我們要使用的元素呢？
   - 我們在步驟4時，有為每個句子設定相對應的 Regex，請將這份 Regex 複製待用。
 
-    ![regex](/images/Loki_img_advanced04_finished.png)
+    ![regex](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced04_finished.png)
 
   - 請使用 Regex 比對網頁，例如：[pythex](https://pythex.org/)，將適才所複製的 Regex 貼上 `Your regular expression`和`Your test string`
 
-    ![regex_copy](/images/Loki_img_advanced14_copy.png)
+    ![regex_copy](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced14_copy.png)
     
   - 修改`Your test string`，找到符合該結構的例句，筆者在這邊使用的範例為`50泰銖可以兌換美金多少`
 
-    ![regex_edit](/images/Loki_img_advanced14_edit.png)
+    ![regex_edit](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced14_edit.png)
 
   - 利用這個例句和該網站右下角的顯示資訊，可以知道`50泰銖`存在第一項、`美金`存在第八項，也就是說`args[0]`存有`50泰銖`、`args[7]`存有`美金`。
 
@@ -208,4 +208,4 @@ if __name__ == "__main__":
 
 `[輸出結果]`：
 
-  ![result](/images/Loki_img_advanced15.png)
+  ![result](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced15.png)
