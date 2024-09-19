@@ -14,14 +14,14 @@
 
   範例如下：
 
-   - 筆者輸入的「一百美元可以兌換台幣多少」的句子，點選`[分析]`鈕後出現了相對應的正規表達式(Regex)
+   - 使用者輸入的「一百美元可以兌換台幣多少」的句子，點選`[分析]`鈕後出現了相對應的正規表達式(Regex)
     ![原始範例](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img09.png)
-   - 接下來，筆者希望可以抓出在這個句子結構中的「一百美元」、「台幣」，以便在後續寫程式的時候加以利用。
+   - 接下來，使用者希望可以抓出在這個句子結構中的「一百美元」、「台幣」，以便在後續寫程式的時候加以利用。
      - 抓「一百美元」：將`一百美元`的部分替換成`任意字詞`，在Regex中以`[^<]+`表示，並加上`()`成為`([^<]+)`待後續講解。
       ![抓錢](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced04_100$.gif)
      - 抓「台幣」：將`台幣`的部分替換成`任意字詞`，在Regex中以`[^<]+`表示，並加上`()`成為`([^<]+)`待後續講解。
       ![抓幣種](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced04_coin.gif)
-   - 然後，筆者希望可以擴建這個句子結構，因為在使用這個句子結構時，動詞不一定會使用`兌換`，可能還會出現`換`、`兌現`、`折兌`、`換錢`、`收兌`、`換領`、`兌領`這些動詞。
+   - 然後，使用者希望可以擴建這個句子結構，因為在使用這個句子結構時，動詞不一定會使用`兌換`，可能還會出現`換`、`兌現`、`折兌`、`換錢`、`收兌`、`換領`、`兌領`這些動詞。
       實作上：將`兌換`的部分用`()`框起，並將可能的動詞們填入`()`中，中間使用`|`隔開。
         ![換動詞](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced04_verb.gif)
    - 最後，點擊`[檢驗]`驗證正規表達式是否匹配原句，若右上方出現`比對成功`，那就沒問題囉！
@@ -152,7 +152,7 @@ def testIntent():
 
     ![regex_copy](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced14_copy.png)
     
-  - 修改`Your test string`，找到符合該結構的例句，筆者在這邊使用的範例為`50泰銖可以兌換美金多少`
+  - 修改`Your test string`，找到符合該結構的例句，使用者在這邊使用的範例為`50泰銖可以兌換美金多少`
 
     ![regex_edit](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced14_edit.png)
 
