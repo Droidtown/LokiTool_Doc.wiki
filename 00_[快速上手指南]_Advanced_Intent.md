@@ -58,7 +58,7 @@
 
     ![Loki_參數](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_parameters.png)
 
-10. 進到 `專案名稱.py`，可以看到許多已編寫好的程式，您只需要關注：。  
+10. 進到 `專案名稱.py`，可以看到許多已編寫好的程式，您只需要關注：
 
   - `execLoki`，因為 `execLoki` 已經把東西都包好了，這部分會在步驟 11 作介紹。
   - `testLoki` 和 `conTest` 這兩支函式是測試用途，這部分會在步驟 12 作介紹。
