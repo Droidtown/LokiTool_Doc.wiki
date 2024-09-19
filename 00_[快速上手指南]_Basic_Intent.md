@@ -111,7 +111,7 @@ output
 def testLoki(inputLIST, filterLIST):
     ...
 
-def comTest():
+def testIntent():
     # Exchange
     print("[TEST] Exchange")
     inputLIST = ['一百美元可以兌換台幣多少']
@@ -170,7 +170,7 @@ def comTest():
 
 可以發現原本很長的句子都能被成功斷句。另外，你可能有注意到每次斷句完成後都有一個 `{}` 出現，這是因為我們還沒寫好 resultDICT，請接著往下閱讀。
 
-1.  在 `intent/Loki_Intent.py` 檔案，開始編譯意圖語意的計算方法。
+15.  在 `intent/Loki_Intent.py` 檔案，開始編譯意圖語意的計算方法。
 
 ![意圖範本](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img19.png)
 

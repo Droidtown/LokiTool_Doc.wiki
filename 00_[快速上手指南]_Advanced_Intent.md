@@ -85,7 +85,7 @@ output
 def testLoki(inputLIST, filterLIST):
     ...
 
-def comTest():
+def testIntent():
     # Exchange
     print("[TEST] Exchange")
     inputLIST = ['一百美元可以兌換台幣多少']
