@@ -82,6 +82,13 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 - 使用 Loki `意圖/句型分析模型` 時，時常會需要使用到自定義辭典，根據情況建立特定的辭典庫。但有一些較為專業性，或是特有名稱等長詞彙，這類名詞通常無法被總結出一個很好的規律，抑或是變化眾多。這時您便可以使用我們的 `長名詞自動偵測` 功能，自動偵測長名詞並建置自定義辭典中，減少模型出錯與人工校對的成本。
 - 長名詞自動偵測的 [範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
 
+### 額外資源
+- 關於基本意圖(basic_intent)和進階意圖(advanced_intent)的一系列教學指南
+  - [00_[快速上手指南]_Basic_Intent](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97%5D_Basic_Intent)
+  - [00_[快速上手指南]_Advanced_Intent](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97%5D_Advanced_Intent)
+- 使用進階意圖(advanced_intent)可能會需要的資源
+  - [00_[學習資源]_Regex](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%AD%B8%E7%BF%92%E8%B3%87%E6%BA%90%5D_Regex)
+
 ## 二、 文本 \[分類/分群\] 模型
 
 在工程上，一批資料在被使用前，必定要經過前處理，整理出每筆資料的屬性，建立分類後才能進一步的做使用。由人工來處理資料，標準不僅會因人而異，也必須要耗費大量的時間和資源。
