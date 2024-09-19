@@ -86,7 +86,7 @@ value: ["狗狗幣", "Q幣", "以太幣"]
 11. 進到 `專案名稱.py`，可以看到許多已編寫好的程式，您只需要關注：。  
 
   - `execLoki`，因為 `execLoki` 已經把東西都包好了，這部分會在步驟 12 作介紹。
-  - `testLoki` 和 `testIntent` 這兩支函式是測試用途，這部分會在步驟 13 作介紹。
+  - `testLoki` 和 `conTest` 這兩支函式是測試用途，這部分會在步驟 13 作介紹。
   - `main block` 這部分會在步驟 14 做介紹。
 
 12. 在 `execLoki` 中，input 和 output 分別是：
@@ -105,36 +105,31 @@ output
 
 具體如何使用將留到後面介紹 main 時介紹。
 
-13.  在 `testLoki` 和 `testIntent` 中，我們用卓騰專案 `FinBOT 金融應用機器人` 做為舉例。
+13.  在 `testLoki` 和 `conTest` 中，我們用卓騰專案 `FinBOT 金融應用機器人` 做為舉例。
 
 ```python
 def testLoki(inputLIST, filterLIST):
-    INPUT_LIMIT = 20
-    for i in range(0, math.ceil(len(inputLIST) / INPUT_LIMIT)):
-        resultDICT = runLoki(inputLIST[i*INPUT_LIMIT:(i+1)*INPUT_LIMIT], filterLIST)
+    ...
 
-    if "msg" in resultDICT:
-        print(resultDICT["msg"])
-
-def testIntent():
+def conTest():
     # Exchange
     print("[TEST] Exchange")
-    inputLIST = ['100台幣換美金','我想要100元美金','我想要美金100元','我想買100元美金','我想買美金100元','100美金要台幣多少','100美金要多少台幣','美金100要台幣多少','美金100要多少台幣','100元美金要台幣多少','100元美金要多少台幣','100美金能換多少台幣','美金100元要台幣多少','美金100元要多少台幣','今天美金兌換台幣是多少','100元美金可以兌換台幣多少','100元美金可以兌換多少台幣','美金100元可以兌換台幣多少','美金100元可以兌換多少台幣']
+    inputLIST = ['一百美元可以兌換台幣多少']
     testLoki(inputLIST, ['Exchange'])
     print("")
 ```
 
-`testIntent` 的目的是測試所設定的意圖是否正常運作。
+`conTest` 的目的是測試是否正確填入account.info，連上伺服器。
 
 14.  接著我們進到 main block 中，同樣地我們用卓騰專案 `FinBOT 金融應用機器人` 做為舉例。
 
-一開始跑了 `testIntent`，我們如果直接執行這支 `專案名稱.py`，可以看到以下截圖：
+一開始跑了 `conTest`，我們如果直接執行這支 `專案名稱.py`，可以看到以下截圖：
 
-![testIntent 範例](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic14-1.png)
+![conTest 範例](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic14-1.png)
 
-可以看到每個測試的句子都有正確進到所屬的意圖文句中，也印證了第 14 點所說：「`testIntent` 的目的是測試所設定的意圖是否正常運作。」
+可以看到每個測試的句子都有正確進到所屬的意圖文句中，也印證了在上個步驟所提及之：「`conTest` 的目的是測試是否正確填入account.info，連上伺服器。」
 
-繼續看後面的程式                        
+繼續看後面的程式
 
 ![mainBlock](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic14-3.png)
 
@@ -175,7 +170,7 @@ def testIntent():
 
 可以發現原本很長的句子都能被成功斷句。另外，你可能有注意到每次斷句完成後都有一個 `{}` 出現，這是因為我們還沒寫好 resultDICT，請接著往下閱讀。
 
-15. 在 `intent/Loki_Intent.py` 檔案，開始編譯意圖語意的計算方法。
+1.  在 `intent/Loki_Intent.py` 檔案，開始編譯意圖語意的計算方法。
 
 ![意圖範本](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img19.png)
 
