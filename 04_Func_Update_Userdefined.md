@@ -20,11 +20,11 @@
 
 ![晚上會有一場超大豪雨](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/UserDefined_Update/UDupdate_04.png?raw=true)
 
-在上述的例句中，`大雨`、`豪雨`、`大豪雨`、`超大豪雨`等詞彙都是用來形容雨勢很大。但是因為用語的不同，這些相同意思的句子會被拆分成好幾種不同的句型，而導致分類太過瑣碎。
+在上述的例句中，`大雨`、`豪雨`、`大豪雨`、`超大豪雨` 等詞彙都是用來形容雨勢很大。但是因為用語的不同，這些相同意思的句子會被拆分成好幾種不同的句型，而導致分類太過瑣碎。
 
-### 使用 Loki 提供的`自定義辭典`功能，將所有意義相近的詞彙都視為`自定義詞彙`，方便統一使用。
+### 使用 Loki 提供的 `自定義辭典` 功能，將所有意義相近的詞彙都視為 `自定義詞彙`，方便統一使用。
 
-首先，將`大雨`、`豪雨`、`大豪雨`、`超大豪雨`加入自定義辭典中：
+首先，將 `大雨`、`豪雨`、`大豪雨`、`超大豪雨` 加入自定義辭典中：
 
 ![「大雨」相同詞彙加入自定義辭典](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/UserDefined_Update/UDupdate_05.png?raw=true)
 
@@ -34,11 +34,11 @@
 
 ![晚上會有一場超大豪雨](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/UserDefined_Update/UDupdate_07.png?raw=true)
 
-如此一來，只要使用`晚上會有一場大雨`這個句型就能對應到上述的所有語料了。
+如此一來，只要使用 `晚上會有一場大雨` 這個句型就能對應到上述的所有語料了。
 
-### 運用`自定義辭典`的功能，讓模型能夠識別具有相同意義的詞彙。使用 LokiTool API，您可以在專案中新增自定義辭典，將意義相近的詞彙統一整理。
+### 運用 `自定義辭典` 的功能，讓模型能夠識別具有相同意義的詞彙。使用 LokiTool API，您可以在專案中新增自定義辭典，將意義相近的詞彙統一整理。
 
-更新以下的自定義辭典至專案`(Weather)`內的意圖`(AskWeather)`。
+更新以下的自定義辭典至專案 `(Weather)` 內的意圖 `(AskWeather)`。
 
 - 中央氣象局、氣象局。
 - 大雨、豪雨、大豪雨、超大豪雨。
@@ -51,8 +51,8 @@ from pprint import pprint
 #url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
 url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
 payload = {
-    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
-    #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+    #"username " : " ", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    #"loki_key " : " ", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
     "project": "Weather", #專案名稱
     "func": "update_userdefined",
     "data": {

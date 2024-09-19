@@ -4,22 +4,22 @@
 
 > [!IMPORTANT]
 > 
-> 使用此功能即代表您已詳閱並同意我們的**免責聲明**：
+> 使用此功能即代表您已詳閱並同意我們的 **免責聲明**：
 > 1. 啟用生成式 AI 模型設定 (下稱「生成模型」)，即表示使用者已同意本免責聲明。
-> 2. 設定生成模型串接功能後，卓騰語言科技非串接後所生成之內容服務提供者，卓騰語言科技不對所串接之ChatGPT或其他生成模型之內容及使用者使用本產品串接其他軟體後因所串接軟體內容修改所生之結果負責。
+> 2. 設定生成模型串接功能後，卓騰語言科技非串接後所生成之內容服務提供者，卓騰語言科技不對所串接之 ChatGPT 或其他生成模型之內容及使用者使用本產品串接其他軟體後因所串接軟體內容修改所生之結果負責。
 
 ## 目錄
 [1. 在 Loki 網頁界面設定生成模型](#在-loki-網頁界面設定生成模型)
 
 [1.1 線上版](#線上版)
 
-[1.2 Docker版](#docker版)
+[1.2 Docker 版](#docker版)
 
 [2. 在 Loki tool api 設定生成模型](#在-loki-tool-api-設定生成模型)
 
 [2.1 線上版 API](#線上版-api)
 
-[2.2 Docker版 API](#docker版-api)
+[2.2 Docker 版 API](#docker版-api)
 
 ---
 
@@ -36,7 +36,7 @@
 
     ![填寫生成模型內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_02.png?raw=true)
 
-#### Docker版
+#### Docker 版
 1. 設定生成模型 prompt 內容
     在我們的 NeuroKumoko 與 GreedySlime 模型專案中，使用生成模型統整各分類的內容是尤為重要的。
     在未設定任何 prompt 時，您會使用我們預設的 prompt 讓生成模型產生回覆：
@@ -57,7 +57,7 @@
 
 ### 在 Loki Tool API 設定生成模型
 
-以下詳述在專案`(Weather)`內設定生成模型的程式範例。
+以下詳述在專案 `(Weather)` 內設定生成模型的程式範例。
 
 > [!NOTE]
 > 
@@ -96,7 +96,7 @@ pprint(response)
 }
 ```
 
-#### Docker版 API
+#### Docker 版 API
 
 對於 `NeuroKumoko(文本分類)` 和 `GreedySlime(文本分群)` 等模型，Docker 版提供自定義 prompt 功能。
 

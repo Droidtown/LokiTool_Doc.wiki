@@ -4,7 +4,7 @@
 > 今天天氣如何？
 > 下午會不會下雨？
 
-以下詳述在將其建至專案`(Weather)`的意圖`(AskWeather)`前，先使用此功能檢查是否意圖`(AskWeather)`內已經有相似的句型：
+以下詳述在將其建至專案 `(Weather)` 的意圖 `(AskWeather)` 前，先使用此功能檢查是否意圖 `(AskWeather)` 內已經有相似的句型：
 
 ```python
 from requests import post
@@ -14,8 +14,8 @@ from pprint import pprint
 #url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
 url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
 payload = {
-    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
-    #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+    #"username " : " ", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    #"loki_key " : " ", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
     "project": "Weather", #專案名稱
     "intent": "AskWeather", #意圖名稱
     "func": "match_utterance",
@@ -44,4 +44,4 @@ pprint(response)
 }
 ```
 
-藉由串接上述的 Loki API，即可比對 Loki 的專案`(Weather)`的意圖`(AskWeather)`內是否有與`今天天氣如何？`和`下午會不會下雨？`相似的句型。
+藉由串接上述的 Loki API，即可比對 Loki 的專案 `(Weather)` 的意圖 `(AskWeather)` 內是否有與 `今天天氣如何？` 和 `下午會不會下雨？` 相似的句型。

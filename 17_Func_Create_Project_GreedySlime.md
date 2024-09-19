@@ -8,7 +8,7 @@
 ### 在 Loki 網頁界面建立 GreedySlime 分類模型
 
 1. 建立專案
-    在您登入 [Loki](https://api.droidtown.co/loki/) 之後，首先輸入您的專案名稱，並點選`建立專案`按鈕：
+    在您登入 [Loki](https://api.droidtown.co/loki/) 之後，首先輸入您的專案名稱，並點選 `建立專案` 按鈕：
 
     ![建立 Loki 專案](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Kumoko/Kumoko_GreedySlime_01.png?raw=true)
 
@@ -92,7 +92,7 @@ from pprint import pprint
 url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
 #url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
 payload = {
-    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    #"username " : " ", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
     "func": "create_project",
     "data": {
         "name": "MeetingLog", # 這裡填入您想要在 Loki 上建立的專案名稱
@@ -110,7 +110,7 @@ pprint(response)
     {
         "status": true,
         "msg": "Success!",
-        #"loki_key" : "" # 每個專案會有一個其專屬的專案金鑰(loki_key)。     Docker 版不會回傳此參數！
+        #"loki_key " : " " # 每個專案會有一個其專屬的專案金鑰(loki_key)。     Docker 版不會回傳此參數！
     }
 ```
 
@@ -239,7 +239,7 @@ url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
 payload = {
     "username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
     "loki_key": "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。     Docker 版不需要此參數！
-    #"project": "MeetingLog", # 這裡填入您想要查詢的 project name。     線上版不需要此參數！
+    #"project ": " MeetingLog ", # 這裡填入您想要查詢的 project name。     線上版不需要此參數！
     "func": "get_info",
     "data": {}
 }

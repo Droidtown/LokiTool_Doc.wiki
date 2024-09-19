@@ -14,7 +14,7 @@ Loki 支援 `網頁介面` 與 `Docker` 兩種使用方法，讓您可以在各�
 # LokiTool 使用說明
 Loki 為語言導向的詞彙界面，是一套 `自然語言理解(NLU)` 引擎，透過分析句法，將輸入文本依句型分類。
 
-Loki 提供了 `意圖/句型分析`模型 與 `文本[分類/分群]`模型，讓您可以依照不同的 NLP 情境，選擇最適合的模型開發和管理。
+Loki 提供了 `意圖/句型分析` 模型 與 `文本[分類/分群]` 模型，讓您可以依照不同的 NLP 情境，選擇最適合的模型開發和管理。
 
 本說明將會詳細介紹 LokiTool 的各式用法與應用情境。
 
@@ -55,19 +55,19 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 ### 額外功能
 #### 1. 加入生成模型 - 加入 LLM
 
-- 使用 Loki 內的 `意圖/句型分析模型` 時，可以設定生成模型，加入LLM，針對每個句型生成特定的回覆格式，自定義輸出。
-- 使用LLM搭配`意圖/句型分析模型`之[場景示範](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
+- 使用 Loki 內的 `意圖/句型分析模型` 時，可以設定生成模型，加入 LLM，針對每個句型生成特定的回覆格式，自定義輸出。
+- 使用 LLM 搭配 `意圖/句型分析模型` 之 [場景示範](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B)
   - 設定生成模型([09_Func_Set_LLM](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM))：
     選擇欲使用之生成模型。
   - 導入補充內容([10_Func_Insert_Assistant](https://github.com/Droidtown/LokiTool_Doc/wiki/10_Func_Insert_Assistant))：
     使用生成模型時，經常會遇到模型不理解專業知識的問題，而導入額外的補充內容可以增加回覆的正確性。
-  - 更新`Prompt`([11_Func_Update_Prompt](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Update_Prompt))：
-    進一步設定`Prompt`，搭配 Assistant 提昇模型表現。
+  - 更新 `Prompt`([11_Func_Update_Prompt](https://github.com/Droidtown/LokiTool_Doc/wiki/11_Func_Update_Prompt))：
+    進一步設定 `Prompt`，搭配 Assistant 提昇模型表現。
 
-在使用生成模型時，往往需要將一些真實資料帶入至模型中，以確保模型的產出無誤。但是**將資料輸入至 AI 模型**有導致個資外洩的風險！
+在使用生成模型時，往往需要將一些真實資料帶入至模型中，以確保模型的產出無誤。但是 **將資料輸入至 AI 模型** 有導致個資外洩的風險！
 此時，可以進一步使用 「Alias 替換別名」 功能。
 
-- 串接 Alias 功能的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%B8%B2%E6%8E%A5-Alias-%E5%8A%9F%E8%83%BD)
+- 串接 Alias 功能的 [範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E4%B8%B2%E6%8E%A5-Alias-%E5%8A%9F%E8%83%BD)
 - Loki 在使用生成模型時，可以套用 Alias 功能，以「別名」取代真實資料送至生成模型，保護使用者的資料隱私：
   - 更新別名設定([12_Func_Update_Alias](https://github.com/Droidtown/LokiTool_Doc/wiki/12_Func_Update_Alias))：
         設定一個專案內欲取代的別名。
@@ -80,7 +80,7 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 
 #### 2. 長名詞自動偵測
 - 使用 Loki `意圖/句型分析模型` 時，時常會需要使用到自定義辭典，根據情況建立特定的辭典庫。但有一些較為專業性，或是特有名稱等長詞彙，這類名詞通常無法被總結出一個很好的規律，抑或是變化眾多。這時您便可以使用我們的 `長名詞自動偵測` 功能，自動偵測長名詞並建置自定義辭典中，減少模型出錯與人工校對的成本。
-- 長名詞自動偵測的[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
+- 長名詞自動偵測的 [範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
 
 ## 二、 文本 \[分類/分群\] 模型
 
@@ -92,7 +92,7 @@ Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工�
 在建立一套分類模型的過程中，「資料」是其中最為重要的一環。好的資料不僅能讓您在建立模型時事半功倍，也能保證模型的輸出表現。
 若您擁有已標記完成的資料集，NeuroKumoko 可以依照您給定的標籤建立資料模型。當輸入新文本時，此模型可判斷該文本所屬標籤，並生成該分類的大綱。
 
-- `NeuroKumoko`專案[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_NeuroKumoko%E5%B0%88%E6%A1%88)
+- `NeuroKumoko` 專案 [範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_NeuroKumoko%E5%B0%88%E6%A1%88)
 
 `NeuroKumoko` 以「有標籤的文本」為基底，輸入已標記好標籤的資料集建立一個 `文本分類` 模型，讓您可以依自定義的標籤，判斷新文本語意最接近的分類。
 - 建立一個文本分類專案([16_Func_Create_Project_NeuroKumoko](https://github.com/Droidtown/LokiTool_Doc/wiki/16_Func_Create_Project_NeuroKumoko))：
@@ -111,7 +111,7 @@ Loki 可以分析文本的內容，依其類別自動進行 [**分類(有人工�
 ### 2. GreedySlime(文本分群)
 若您僅擁有未經分類的資料集，GreedySlime 可以幫您整理資料，依照文本內容做分群。
 
-- `GreedySlime`專案[範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_GreedySlime%E5%B0%88%E6%A1%88)
+- `GreedySlime` 專案 [範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_GreedySlime%E5%B0%88%E6%A1%88)
 
 `GreedySlime` 以「無標籤的段落」為單位，使用我們的獨家演算法，幫您計算資料集內各句的語意，依據結果將文本自動分段，並將主題意義相近的文本聚攏為一群 (cluster)。輸入新文本時，此模型可判斷該文本所屬群組，並生成該群之大綱。
 
