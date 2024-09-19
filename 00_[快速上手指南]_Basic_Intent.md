@@ -86,7 +86,7 @@ value: ["狗狗幣", "Q幣", "以太幣"]
 11. 進到 `專案名稱.py`，可以看到許多已編寫好的程式，您只需要關注：。  
 
   - `execLoki`，因為 `execLoki` 已經把東西都包好了，這部分會在步驟 12 作介紹。
-  - `testLoki` 和 `conTest` 這兩支函式是測試用途，這部分會在步驟 13 作介紹。
+  - `testLoki` 和 `comTest` 這兩支函式是測試用途，這部分會在步驟 13 作介紹。
   - `main block` 這部分會在步驟 14 做介紹。
 
 12. 在 `execLoki` 中，input 和 output 分別是：
@@ -105,13 +105,13 @@ output
 
 具體如何使用將留到後面介紹 main 時介紹。
 
-13.  在 `testLoki` 和 `conTest` 中，我們用卓騰專案 `FinBOT 金融應用機器人` 做為舉例。
+13.  在 `testLoki` 和 `comTest` 中，我們用卓騰專案 `FinBOT 金融應用機器人` 做為舉例。
 
 ```python
 def testLoki(inputLIST, filterLIST):
     ...
 
-def conTest():
+def comTest():
     # Exchange
     print("[TEST] Exchange")
     inputLIST = ['一百美元可以兌換台幣多少']
@@ -119,15 +119,15 @@ def conTest():
     print("")
 ```
 
-`conTest` 的目的是測試是否正確填入account.info，連上伺服器。
+`comTest` 的目的是測試是否正確填入account.info，連上伺服器。
 
 14.  接著我們進到 main block 中，同樣地我們用卓騰專案 `FinBOT 金融應用機器人` 做為舉例。
 
-一開始跑了 `conTest`，我們如果直接執行這支 `專案名稱.py`，可以看到以下截圖：
+一開始跑了 `comTest`，我們如果直接執行這支 `專案名稱.py`，可以看到以下截圖：
 
-![conTest 範例](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic14-1.png)
+![comTest 範例](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic14-1.png)
 
-可以看到每個測試的句子都有正確進到所屬的意圖文句中，也印證了在上個步驟所提及之：「`conTest` 的目的是測試是否正確填入account.info，連上伺服器。」
+可以看到每個測試的句子都有正確進到所屬的意圖文句中，也印證了在上個步驟所提及之：「`comTest` 的目的是測試是否正確填入account.info，連上伺服器。」
 
 繼續看後面的程式
 

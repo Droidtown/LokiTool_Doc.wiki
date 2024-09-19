@@ -61,7 +61,7 @@
 10. 進到 `專案名稱.py`，可以看到許多已編寫好的程式，您只需要關注：
 
   - `execLoki`，因為 `execLoki` 已經把東西都包好了，這部分會在步驟 11 作介紹。
-  - `testLoki` 和 `conTest` 這兩支函式是測試用途，這部分會在步驟 12 作介紹。
+  - `testLoki` 和 `comTest` 這兩支函式是測試用途，這部分會在步驟 12 作介紹。
   - `main block` 這部分會在步驟 13 做介紹。
 
 11. 在 `execLoki` 中，input 和 output 分別是：
@@ -80,12 +80,12 @@ output
 
 具體如何使用將留到後面介紹 main 時介紹。
 
-12.  在 `testLoki` 和 `conTest` 在不同專案會有不同的內容，目的是測試所設定的意圖在 Loki 中是否正常運作。方式是將意圖裡設定的意圖文句送入 Loki，檢查是否進入對應的意圖文句中。
+12.  在 `testLoki` 和 `comTest` 在不同專案會有不同的內容，目的是測試所設定的意圖在 Loki 中是否正常運作。方式是將意圖裡設定的意圖文句送入 Loki，檢查是否進入對應的意圖文句中。
 ```python
 def testLoki(inputLIST, filterLIST):
     ...
 
-def conTest():
+def comTest():
     # Exchange
     print("[TEST] Exchange")
     inputLIST = ['一百美元可以兌換台幣多少']
@@ -93,9 +93,9 @@ def conTest():
     print("")
 ```
 
-在步驟 4 中我們只設定了一句意圖文句，即 `一百美元可以兌換台幣多少`，所以 `conTest` 中的 `inputLIST` 中只有這一句。
+在步驟 4 中我們只設定了一句意圖文句，即 `一百美元可以兌換台幣多少`，所以 `comTest` 中的 `inputLIST` 中只有這一句。
 
-13. 接著我們進到 main block 中，一開始跑了 `conTest`，我們如果直接執行這支 `專案名稱.py`，可以看到以下截圖：
+13. 接著我們進到 main block 中，一開始跑了 `comTest`，我們如果直接執行這支 `專案名稱.py`，可以看到以下截圖：
     ![Advanced_test](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced13.png)
     可以看到每個測試的句子都有正確進到所屬的意圖文句中。
     繼續看後面的程式：
