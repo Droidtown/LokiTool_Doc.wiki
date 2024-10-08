@@ -27,11 +27,11 @@ from pprint import pprint
 url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
 #url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
 payload = {
-    #"username " : " ", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
     "func": "create_project",
     "data": {
         "name": "Weather", # 這裡填入您想要在 Loki 上建立的專案名稱
-        #"type ": " intent " # 可省略
+        #"type ": "intent" # 可省略
     }
 }
 
@@ -45,7 +45,7 @@ pprint(response)
     {
         "status": true,
         "msg": "Success!",
-        #"loki_key " : " " # 每個專案會有一個其專屬的專案金鑰(loki_key)。     Docker 版不會回傳此參數！
+        #"loki_key" : "" # 每個專案會有一個其專屬的專案金鑰(loki_key)。     Docker 版不會回傳此參數！
     }
 ```
 
@@ -62,8 +62,8 @@ payload = {
     "project": "Weather", # 這裡填入您想要在 Loki 上建立的專案名稱(僅接受英文 [a-z, A-Z]、數字 [0-9] 和底線 [_])
     "data": {
         "language": "zh-tw", # 可省略 ["zh-tw", "taigi"]
-        #"type ": " intent " # 可省略
-        #"version ": " latest " # 可省略
+        #"type": "intent" # 可省略
+        #"version ": "latest" # 可省略
     }
 }
 
