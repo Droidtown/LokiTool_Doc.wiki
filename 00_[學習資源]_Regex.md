@@ -76,7 +76,7 @@ Articut在做的事情，就是：
 |<CLAUSE_HowQ>[^<+</CLAUSE_HowQ>|<CLAUSE_HowQ>[^<]+</CLAUSE_HowQ>|
 
 #### 3. 任意時間 `(<TIME_(holiday|justtime|day|week|month|season|year|decade)>[^<]+</TIME_(holiday|justtime|day|week|month|season|year|decade)>){1,10}`
-在 Articut 斷詞中，時間有分成很多類型，這樣的好處在 Loki 使用上會慢慢浮現，因為可以進一步操作！
+在 Articut 斷詞中，時間有分成很多類型([一個傳送門飄過](https://api.droidtown.co/document/#Pos_4))，這樣的好處在`Loki`使用上會慢慢浮現，因為可以進一步操作！
 講起來可能很難想像，我想直接看例子就能理解了：
 
 |原句子|加上POS|
@@ -92,11 +92,22 @@ Articut在做的事情，就是：
 
 在這個"下午要出門去買三點十五分的車票"的句子中，出現了兩個「時間」。
 這兩個時間被上的tag都是`任意時間`也就是`(<TIME_(holiday|justtime|day|week|month|season|year|decade)>[^<]+</TIME_(holiday|justtime|day|week|month|season|year|decade)>){1,10}`。
-這是因為，Loki 希望能盡量吃到所有可能的句子，但這也有個隱憂：「明年要出門去買三點十五分的車票」也會被這個句型網羅。
+這是因為，`Loki`希望能盡量吃到所有可能的句子，但這也有個隱憂：「明年要出門去買三點十五分的車票」也會被這個句型網羅。
 如果使用者不希望這種不合理的句子出現，可以自行修訂 tag ，像是只留下justtime和day，如下：`(<TIME_(justtime|day>[^<]+</TIME_(justtime|day)>){1,10}`
 
 #### 4. 任意功能詞 `(<FUNC_in(ner|ter)>[^<]+</FUNC_in(ner|ter)>)`
-<!-- 有什麼是功能詞(doc裡有詞性的那段) -->
+關於功能詞是什麼，[芝麻開門](https://api.droidtown.co/document/#Pos_5)！
+
+> 功能詞指的是中文詞彙中沒有實際意義的詞，且無法獨立成句。例如：介詞、連接詞、助詞…等。
+
+在`Loki`，我們提供了`內向功能詞<FUNC_inner>`和`外向功能詞<FUNC_inter>`。
+- 內向功能詞的完整語意可在本句以內滿足，像是`的`
+- 外向功能詞的完整語意需在本句以外滿足，像是`然而`
+
+例句：`大姊的項鍊很美，二姊的手環很美，然而那些都不是我的東西。`
+
+內向功能詞所在的句子，句子以內的資訊已足以呈現出意義，像是：`大姊的項鍊很美`、`二姊的手環很美`。
+可是，外向功能詞所在的句子，**無法單獨**呈現出意義，像是`然而那些都不是我的東西`如果單獨出現，會讓人感覺前後是否少了些什麼，語意上不完整，而這就是前述所說「外向功能詞的完整語意需在本句以外滿足」。
 
 #### 5. 任意範圍 `<RANGE_(locality|period)>[^<]+</RANGE_(locality|period)>`
 <!-- 一樣是功能詞 -->
