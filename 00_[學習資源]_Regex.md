@@ -1,1 +1,98 @@
 ### Regex 學習
+
+#### Articut
+
+Articut 是 Droidtown 專為中文語言處理所建立的斷詞系統。透過「語法規則」，只用結構解決中文斷詞問題。
+在斷詞的過程中，推理詞性標記（POS）和命名實體（NER）。
+
+想要更了解 Articut，[傳送門](https://api.droidtown.co/document/#Articut_1)在此！
+
+之所以要在此提及 Articut，原因是 Articut 會將句子中的斷詞結果加上`POS`的tag，了解`POS`結構後，會更有利於後續理解 Loki Advanced。
+
+那麼，什麼是`POS`呢？
+
+這邊有一句話：「你心之所向，即為我劍之所指。」
+Articut在做的事情，就是：
+1. 將這句話根據語法規則斷詞，變成`你/心/之/所/向/，/即/為/我/劍/之/所/指/。`
+2. 加上`POS`後，變成了
+```markdown
+   <ENTITY_pronoun>你</ENTITY_pronoun>
+   <ENTITY_nouny>心</ENTITY_nouny>
+   <FUNC_inner>之</FUNC_inner>
+   <ENTITY_nounHead>所</ENTITY_nounHead>
+   <FUNC_inner>向</FUNC_inner>"
+    "，"
+   <FUNC_inner>即</FUNC_inner>
+   <AUX>為</AUX>
+   <ENTITY_pronoun>我</ENTITY_pronoun>
+   <ENTITY_nouny>劍</ENTITY_nouny>
+   <FUNC_inner>之</FUNC_inner>
+   <FUNC_inner>所</FUNC_inner>
+   <ACTION_verb>指</ACTION_verb>
+    "。"
+```
+3. 後續目前按下不提
+
+總而言之，`POS`將句子中的元素加上了專屬標記。
+
+#### Loki按鈕：`任意xx`是什麼？
+
+<!-- 解釋tag -->
+<!-- 解釋使用場景 -->
+<!-- 不要扯到上手指南 -->
+
+#####  1. 任意字詞 `[^<]+`
+在這一個結構中，可以匹配一個字到無限個字。像是舉`一百泰銖可以兌換台幣多少`這個例子的話。
+這個句子如果寫成 Regex 會是下表左欄；而如果我們想擴充句子的可能性，像是讓`一百美金可以兌換台幣多少`也對到我們設計的`一百泰銖可以兌換台幣多少`句型，就可以讓**一百泰銖**的位置用`[^<]+`代替，如下表右欄。
+
+|修改前|修改後|
+|:-:|:-:|
+|<KNOWLEDGE_currency>**一百泰銖**</KNOWLEDGE_currency>|<KNOWLEDGE_currency>**[^<]+**</KNOWLEDGE_currency>|
+|(<MODAL>[\^<]+</MODAL>)?|(<MODAL>[^<]+</MODAL>)?|
+|<(ACTION_verb\|VerbP)>兌換</(ACTION_verb\|VerbP)>|<(ACTION_verb\|VerbP)>兌換</(ACTION_verb\VerbP)>|
+|<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|
+|<CLAUSE_HowQ>[^<+</CLAUSE_HowQ>|<CLAUSE_HowQ>[^<]+</CLAUSE_HowQ>|
+
+如此，只要是`xx可以兌換台幣多少`，都可以對到`一百泰銖可以兌換台幣多少`這個句子結構中了。
+（當然了，這邊的xx需要符合`<KNOWLEDGE_currency>`這個tag。）
+
+##### 2. 任意結構 `(.+)?`
+在這個結構中，表示任意結構都能匹配，包含空結構。
+在理解這個結構時，使用者可以對照前述`任意字詞`的範例思考，進而發現兩者使用的不同。
+在`任意字詞`的最後我們提到了...
+
+> ......
+> 如此，只要是`xx可以兌換台幣多少`，都可以對到`一百泰銖可以兌換台幣多少`這個句子結構中了。
+> （當然了，這邊的xx需要符合`<KNOWLEDGE_currency>`這個tag。）
+
+`任意結構`可以解除`任意字詞`**必須符合某個tag**的限制，像是如果我們希望`泰迪熊可以兌換台幣多少`也能對到`一百泰銖可以兌換台幣多少`，那就將`一百泰銖`的部分整個用`(.+)?`代換，如下表。
+
+|修改前|修改後|
+|:-:|:-:|
+|<KNOWLEDGE_currency>**一百泰銖**</KNOWLEDGE_currency>|(.+)?|
+|(<MODAL>[\^<]+</MODAL>)?|(<MODAL>[^<]+</MODAL>)?|
+|<(ACTION_verb\|VerbP)>兌換</(ACTION_verb\|VerbP)>|<(ACTION_verb\|VerbP)>兌換</(ACTION_verb\VerbP)>|
+|<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|
+|<CLAUSE_HowQ>[^<+</CLAUSE_HowQ>|<CLAUSE_HowQ>[^<]+</CLAUSE_HowQ>|
+
+##### 3. 任意時間 `(<TIME_(holiday|justtime|day|week|month|season|year|decade)>[^<]+</TIME_(holiday|justtime|day|week|month|season|year|decade)>){1,10}`
+
+
+##### 4. 任意功能詞 `(<FUNC_in(ner|ter)>[^<]+</FUNC_in(ner|ter)>)`
+<!-- 有什麼是功能詞(doc裡有詞性的那段) -->
+
+##### 5. 任意範圍 `<RANGE_(locality|period)>[^<]+</RANGE_(locality|period)>`
+<!-- 一樣是功能詞 -->
+
+##### 6. 任意名詞 `<(UserDefined|ENTITY_(noun(Head|y)?|oov))>[^<]+</(UserDefined|ENTITY_(noun(Head|y)?|oov))>`
+<!-- 同上上 -->
+
+##### 7. 任意修飾詞 `(<(MODIFIER|ModifierP)>[^<]+</(MODIFIER|ModifierP)>)?`
+
+<!-- 同上上 -->
+
+##### 8. AI推薦動詞
+<!-- 全選、全不選 -->
+
+
+#### 動詞擴充
