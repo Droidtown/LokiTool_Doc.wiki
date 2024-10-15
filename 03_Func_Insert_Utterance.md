@@ -21,8 +21,8 @@ from pprint import pprint
 #url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
 url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
 payload = {
-    #"username " : " ", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
-    #"loki_key " : " ", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
     "project": "Weather", #專案名稱
     "intent": "AskWeather", #意圖名稱
     "func": "insert_utterance",
@@ -93,8 +93,8 @@ pprint(response)
     #url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
     url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
     payload = {
-        #"username " : " ", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
-        #"loki_key " : " ", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+        #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+        #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
         "project": "Weather", #專案名稱
         "intent": "AskWeather", #意圖名稱
         "func": "insert_utterance",
@@ -104,18 +104,18 @@ pprint(response)
             ],
             "checked_list": [ #勾選的詞性
                 "ENTITY_noun", #包含所有名詞
-                #"UserDefined ", 
-                #"ENTITY_num ",
-                #"DegreeP ",
-                #"MODIFIER_color ",
-                #"LOCATION ",
-                #"KNOWLEDGE_addTW ",
-                #"KNOWLEDGE_routeTW ",
-                #"KNOWLEDGE_lawTW ",
-                #"KNOWLEDGE_url ",
-                #"KNOWLEDGE_place ",
-                #"KNOWLEDGE_wikiData ",
-                #"KNOWLEDGE_currency "
+                #"UserDefined", 
+                #"ENTITY_num",
+                #"DegreeP",
+                #"MODIFIER_color",
+                #"LOCATION",
+                #"KNOWLEDGE_addTW",
+                #"KNOWLEDGE_routeTW",
+                #"KNOWLEDGE_lawTW",
+                #"KNOWLEDGE_url",
+                #"KNOWLEDGE_place",
+                #"KNOWLEDGE_wikiData",
+                #"KNOWLEDGE_currency"
             ]
         }
     }
