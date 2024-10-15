@@ -1,6 +1,6 @@
-### Regex 學習
+## Regex 學習
 
-#### Articut
+### Articut
 
 Articut 是 Droidtown 專為中文語言處理所建立的斷詞系統。透過「語法規則」，只用結構解決中文斷詞問題。
 在斷詞的過程中，推理詞性標記（POS）和命名實體（NER）。
@@ -35,13 +35,13 @@ Articut在做的事情，就是：
 
 總而言之，`POS`將句子中的元素加上了專屬標記。
 
-#### Loki按鈕：`任意xx`是什麼？
+### Loki按鈕：`任意xx`是什麼？
 
 <!-- 解釋tag -->
 <!-- 解釋使用場景 -->
 <!-- 不要扯到上手指南 -->
 
-#####  1. 任意字詞 `[^<]+`
+####  1. 任意字詞 `[^<]+`
 在這一個結構中，可以匹配一個字到無限個字。像是舉`一百泰銖可以兌換台幣多少`這個例子的話。
 這個句子如果寫成 Regex 會是下表左欄；而如果我們想擴充句子的可能性，像是讓`一百美金可以兌換台幣多少`也對到我們設計的`一百泰銖可以兌換台幣多少`句型，就可以讓**一百泰銖**的位置用`[^<]+`代替，如下表右欄。
 
@@ -56,7 +56,7 @@ Articut在做的事情，就是：
 如此，只要是`xx可以兌換台幣多少`，都可以對到`一百泰銖可以兌換台幣多少`這個句子結構中了。
 （當然了，這邊的xx需要符合`<KNOWLEDGE_currency>`這個tag。）
 
-##### 2. 任意結構 `(.+)?`
+#### 2. 任意結構 `(.+)?`
 在這個結構中，表示任意結構都能匹配，包含空結構。
 在理解這個結構時，使用者可以對照前述`任意字詞`的範例思考，進而發現兩者使用的不同。
 在`任意字詞`的最後我們提到了...
@@ -75,24 +75,41 @@ Articut在做的事情，就是：
 |<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|
 |<CLAUSE_HowQ>[^<+</CLAUSE_HowQ>|<CLAUSE_HowQ>[^<]+</CLAUSE_HowQ>|
 
-##### 3. 任意時間 `(<TIME_(holiday|justtime|day|week|month|season|year|decade)>[^<]+</TIME_(holiday|justtime|day|week|month|season|year|decade)>){1,10}`
+#### 3. 任意時間 `(<TIME_(holiday|justtime|day|week|month|season|year|decade)>[^<]+</TIME_(holiday|justtime|day|week|month|season|year|decade)>){1,10}`
+在 Articut 斷詞中，時間有分成很多類型，這樣的好處在 Loki 使用上會慢慢浮現，因為可以進一步操作！
+講起來可能很難想像，我想直接看例子就能理解了：
 
+|原句子|加上POS|
+|:-:|:-:|
+|下午|(<TIME_(holiday|justtime|day|week|month|season|year|decade)>[^<]+</TIME_(holiday|justtime|day|week|month|season|year|decade)>){1,10}|
+|要|<(ACTION_verb|VerbP)>要</(ACTION_verb|VerbP)>|
+|出門|<(ACTION_verb|VerbP)>出門</(ACTION_verb|VerbP)>|
+|去|<(ACTION_verb|VerbP)>去</(ACTION_verb|VerbP)>|
+|買|<(ACTION_verb|VerbP)>買</(ACTION_verb|VerbP)>|
+|三點十五分|(<TIME_(holiday|justtime|day|week|month|season|year|decade)>[^<]+</TIME_(holiday|justtime|day|week|month|season|year|decade)>){1,10}|
+|的|(<FUNC_in(ner|ter)>[^<]+</FUNC_in(ner|ter)>)?|
+|車票|<(UserDefined|ENTITY_(nounHead|nouny|noun|oov))>車票</(UserDefined|ENTITY_(nounHead|nouny|noun|oov))>|
 
-##### 4. 任意功能詞 `(<FUNC_in(ner|ter)>[^<]+</FUNC_in(ner|ter)>)`
+在這個"下午要出門去買三點十五分的車票"的句子中，出現了兩個「時間」。
+這兩個時間被上的tag都是`任意時間`也就是`(<TIME_(holiday|justtime|day|week|month|season|year|decade)>[^<]+</TIME_(holiday|justtime|day|week|month|season|year|decade)>){1,10}`。
+這是因為，Loki 希望能盡量吃到所有可能的句子，但這也有個隱憂：「明年要出門去買三點十五分的車票」也會被這個句型網羅。
+如果使用者不希望這種不合理的句子出現，可以自行修訂 tag ，像是只留下justtime和day，如下：`(<TIME_(justtime|day>[^<]+</TIME_(justtime|day)>){1,10}`
+
+#### 4. 任意功能詞 `(<FUNC_in(ner|ter)>[^<]+</FUNC_in(ner|ter)>)`
 <!-- 有什麼是功能詞(doc裡有詞性的那段) -->
 
-##### 5. 任意範圍 `<RANGE_(locality|period)>[^<]+</RANGE_(locality|period)>`
+#### 5. 任意範圍 `<RANGE_(locality|period)>[^<]+</RANGE_(locality|period)>`
 <!-- 一樣是功能詞 -->
 
-##### 6. 任意名詞 `<(UserDefined|ENTITY_(noun(Head|y)?|oov))>[^<]+</(UserDefined|ENTITY_(noun(Head|y)?|oov))>`
+#### 6. 任意名詞 `<(UserDefined|ENTITY_(noun(Head|y)?|oov))>[^<]+</(UserDefined|ENTITY_(noun(Head|y)?|oov))>`
 <!-- 同上上 -->
 
-##### 7. 任意修飾詞 `(<(MODIFIER|ModifierP)>[^<]+</(MODIFIER|ModifierP)>)?`
+#### 7. 任意修飾詞 `(<(MODIFIER|ModifierP)>[^<]+</(MODIFIER|ModifierP)>)?`
 
 <!-- 同上上 -->
 
-##### 8. AI推薦動詞
+#### 8. AI推薦動詞
 <!-- 全選、全不選 -->
 
 
-#### 動詞擴充
+### 動詞擴充
