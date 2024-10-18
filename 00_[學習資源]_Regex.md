@@ -110,14 +110,44 @@ Articut在做的事情，就是：
 可是，外向功能詞所在的句子，**無法單獨**呈現出意義，像是`然而那些都不是我的東西`如果單獨出現，會讓人感覺前後是否少了些什麼，語意上不完整，而這就是前述所說「外向功能詞的完整語意需在本句以外滿足」。
 
 #### 5. 任意範圍 `<RANGE_(locality|period)>[^<]+</RANGE_(locality|period)>`
-<!-- 一樣是功能詞 -->
+<!-- 看前後 -->
+
+這邊的範圍指的是地名範圍和時間範圍，[傳送門在此](https://api.droidtown.co/document/#Pos_8)
+
+首先，「地名範圍」的部分是指某個東西「之前」、「旁邊」、「上面」、「左邊」這類的詞
+像是，`我在火車站前等你`這句話，在`Loki`中就會被斷成：
+```markdown
+<ENTITY_pronoun>我</ENTITY_pronoun>
+<FUNC_inner>在</FUNC_inner>
+<ENTITY_nouny>火車站</ENTITY_nouny>
+<RANGE_locality>前</RANGE_locality>
+<ACTION_verb>等</ACTION_verb>
+<ENTITY_pronoun>你</ENTITY_pronoun>
+```
+在這個例子中，**前**就屬於<RANGE_locality>，專指「火車站」這個地方的**前**面。
+
+再來，「時間範圍」的部分也是同個思路。
+例句：`我預計會在8點到9點之間回到家`，在`Loki`中就會被斷成：
+```markdown
+<ENTITY_pronoun>我</ENTITY_pronoun>
+<ENTITY_noun>預計會</ENTITY_noun>
+<FUNC_inner>在</FUNC_inner>
+<TIME_justtime>8點</TIME_justtime>
+<AUX>到</AUX>
+<TIME_justtime>9點</TIME_justtime>
+<RANGE_period>之間</RANGE_period>
+<ACTION_verb>回到</ACTION_verb>
+<ENTITY_noun>家</ENTITY_noun>
+```
+在這句子中，**之間**就屬於<RANGE_period>，專指「8點到9點」這個時間段**之間**。
 
 #### 6. 任意名詞 `<(UserDefined|ENTITY_(noun(Head|y)?|oov))>[^<]+</(UserDefined|ENTITY_(noun(Head|y)?|oov))>`
 <!-- 同上上 -->
 
 #### 7. 任意修飾詞 `(<(MODIFIER|ModifierP)>[^<]+</(MODIFIER|ModifierP)>)?`
 
-<!-- 同上上 -->
+<!-- 同上上(看前後) -->
+
 
 #### 8. AI推薦動詞
 <!-- 全選、全不選 -->
