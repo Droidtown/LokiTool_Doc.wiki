@@ -142,7 +142,13 @@ Articut在做的事情，就是：
 在這句子中，**之間**就屬於<RANGE_period>，專指「8點到9點」這個時間段**之間**。
 
 #### 6. 任意名詞 `<(UserDefined|ENTITY_(noun(Head|y)?|oov))>[^<]+</(UserDefined|ENTITY_(noun(Head|y)?|oov))>`
-<!-- 同上上 -->
+
+對 Articut 而言，名詞會被分成不同類別，具體類別可以參考[這邊](https://api.droidtown.co/document/#Pos_2)。
+了解這些類別後，進而控制該位置能允許的類別。
+若該位置能擺放<ENTITY_nounHead>和 UserDefined，那麼，就將`任意名詞`生成的 tag 從
+`<(UserDefined|ENTITY_(noun(Head|y)?|oov))>[^<]+</(UserDefined|ENTITY_(noun(Head|y)?|oov))>`
+調整成`<(UserDefined|ENTITY_nounHead)>[^<]+</(UserDefined|ENTITY_nounHead)>`
+就能完成需求了。
 
 #### 7. 任意修飾詞 `(<(MODIFIER|ModifierP)>[^<]+</(MODIFIER|ModifierP)>)?`
 
