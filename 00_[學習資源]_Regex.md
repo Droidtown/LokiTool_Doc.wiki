@@ -152,8 +152,9 @@ Articut在做的事情，就是：
 
 #### 7. 任意修飾詞 `(<(MODIFIER|ModifierP)>[^<]+</(MODIFIER|ModifierP)>)?`
 
-<!-- 同上上(看前後) -->
-
+修飾詞用來修飾句子，讓句子所要表達的意思變得豐富、完整。關於修飾詞，請看[這邊](https://api.droidtown.co/document/#Pos_5)。
+- **MODIFIER**指的是形容詞和副詞
+- **ModifierP**則代表形容詞或副詞詞組。由一個「形容詞/副詞」加上一「…地」組成。像是：`<ModifierP>明顯地</ModifierP>`
 
 #### 8. AI推薦動詞
 <!-- 全選、全不選 -->
