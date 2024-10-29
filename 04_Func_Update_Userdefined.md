@@ -71,7 +71,7 @@ pprint(response)
 
 ```json
 {
-    "status": true,
-    "msg": "Success!"
+  "status": true,
+  "msg": "Success!"
 }
 ```

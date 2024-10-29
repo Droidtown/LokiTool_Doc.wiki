@@ -1,4 +1,5 @@
 # 部屬文本分類或文本分群模型
+
 > 適用於 `NeuroKumoko(文本分類)` 和 `GreedySlime(文本分群)` 等模型
 
 部屬 Loki 中的 `NeuroKumoko(文本分類)` 和 `GreedySlime(文本分群)`，並開始分析文本。
@@ -44,7 +45,7 @@ pprint(response)
 
 ```json
 {
-    "msg": "Success!",
-    "status": true
+  "msg": "Success!",
+  "status": true
 }
 ```

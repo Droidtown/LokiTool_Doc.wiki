@@ -1,4 +1,4 @@
-### 使用  LokiTool API，取得 GreedySlime 模型內各文本的來源出處
+### 使用 LokiTool API，取得 GreedySlime 模型內各文本的來源出處
 
 > 適用於 `GreedySlime(文本分群)` 模型。
 
@@ -16,7 +16,6 @@
 點選後即可查看其在哪篇文本的哪一段位置：
 
 ![找到文本位置](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Get_Source/GetSource_02.png?raw=true)
-
 
 ### 在 Loki Tool API 找到文本來源
 
@@ -48,20 +47,20 @@ pprint(response)
 > [!NOTE]
 >
 > response 內 `result` 各欄位說明：
->   - `content`: 整篇來源文本的內容
->   - `end`: 搜尋文本結束的位置(字元數目)
->   - `start`: 搜尋文本開始的位置(字元數目)
->   - `title`: 該來源文本的標題
+>
+> - `content`: 整篇來源文本的內容
+> - `end`: 搜尋文本結束的位置(字元數目)
+> - `start`: 搜尋文本開始的位置(字元數目)
+> - `title`: 該來源文本的標題
 
 ```json
 {
-    "status": true,
-    "result": {
-        "content": "這裡會回覆來源出處整段文本",
-        "end": 5290,
-        "start": 5280,
-        "title": "這裡會回覆該文章標題"
-    },
+  "status": true,
+  "result": {
+    "content": "這裡會回覆來源出處整段文本",
+    "end": 5290,
+    "start": 5280,
+    "title": "這裡會回覆該文章標題"
+  }
 }
-
 ```

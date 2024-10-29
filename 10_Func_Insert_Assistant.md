@@ -11,13 +11,13 @@
 ### 在使用 Assitant 時，導入額外的補充內容可以增加回覆的正確性。
 
 1. 在專案裡進入任何一個有使用 Assistant 功能的 [**意圖**] 中，點選最下方的 `Assistant 內容管理`
-    ![Assistant 內容管理](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_01.png?raw=true)
+   ![Assistant 內容管理](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_01.png?raw=true)
 
 2. 在跳出來的視窗中點選 `新增內容`
-    ![Assistant 新增內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_02.png?raw=true)
+   ![Assistant 新增內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_02.png?raw=true)
 
 3. 取好對應的 `KEY`，將想補充的內容輸入至 `VALUE` 欄位中，完成後按下 `儲存內容`
-    ![輸入欲加至 Assistant 的內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_03.png?raw=true)
+   ![輸入欲加至 Assistant 的內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Assistant_Insert/AssistantInsert_03.png?raw=true)
 
 如此一來，便可以將知識導入 Assistant，提昇回覆的正確性。
 
@@ -33,8 +33,8 @@ from pprint import pprint
 #url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
 url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
 payload = {
-    #"username " : " ", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
-    #"loki_key " : " ", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
     "project": "Weather", #專案名稱
     "intent": "AskWeather", #意圖名稱
     "func": "insert_assistant",
@@ -44,15 +44,15 @@ payload = {
              "content": {
                 "NAME": "大雨",
                 "DESC": "24 小時累積雨量達 80 毫米以上，或時雨量達 40 毫米以上之降雨現象。"}},
-            {"title": "豪雨", 
+            {"title": "豪雨",
              "content": {
                 "NAME": "豪雨",
                 "DESC": "24 小時累積雨量達 200 毫米以上，或 3 小時累積雨量達 100 毫米以上之降雨現象。"}},
-            {"title": "大豪雨", 
+            {"title": "大豪雨",
              "content": {
                 "NAME": "大豪雨",
                 "DESC": "24 小時累積雨量達 350 毫米以上，或 3 小時累積雨量達 200 毫米以上之降雨現象。"}},
-            {"title": "超大豪雨", 
+            {"title": "超大豪雨",
              "content": {
                 "NAME": "超大豪雨",
                 "DESC": "24 小時累積雨量達 500 毫米以上之降雨現象。"}}
@@ -68,7 +68,7 @@ pprint(response)
 
 ```json
 {
-    "status": true,
-    "msg": "Success!"
+  "status": true,
+  "msg": "Success!"
 }
 ```

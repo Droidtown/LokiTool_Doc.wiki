@@ -1,6 +1,7 @@
 ### 使用 LokiTool API，檢查該意圖內是否已經存在相似的句型，以避免重複輸入文句，徒增模型的大小。
 
 以下列的句子為例：
+
 > 今天天氣如何？
 > 下午會不會下雨？
 
@@ -14,8 +15,8 @@ from pprint import pprint
 #url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
 url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
 payload = {
-    #"username " : " ", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
-    #"loki_key " : " ", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
     "project": "Weather", #專案名稱
     "intent": "AskWeather", #意圖名稱
     "func": "match_utterance",
@@ -35,12 +36,12 @@ pprint(response)
 
 ```json
 {
-    "status": true,
-    "msg": "Success!",
-    "result_list": [
-    	{"status": true, "msg": "Pattern same as [今天][天氣]如何？."},
-    	{"status": true, "msg": "Pattern same as [下午]會不[會]下雨？."}
-    ]
+  "status": true,
+  "msg": "Success!",
+  "result_list": [
+    { "status": true, "msg": "Pattern same as [今天][天氣]如何？." },
+    { "status": true, "msg": "Pattern same as [下午]會不[會]下雨？." }
+  ]
 }
 ```
 

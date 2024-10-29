@@ -1,6 +1,7 @@
 ### 使用 Loki 時，您可以在同一個專案下建立各種 `意圖`，以方便偵測語料，管理這份專案。
 
 舉例來說，我們可以對天氣 `(Weather)` 採取以下幾個動作：
+
 - 詢問今天整體天氣 `(AskWeather)`
 - 詢問今天氣溫 `(AskTemperture)`
 - 詢問今天降雨機率 `(AskRainfall)`
@@ -38,8 +39,8 @@ pprint(response)
 
 ```json
 {
-    "status": true,
-    "msg": "Success!"
+  "status": true,
+  "msg": "Success!"
 }
 ```
 

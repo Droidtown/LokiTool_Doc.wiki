@@ -1,14 +1,16 @@
-### 使用  LokiTool API，設定在專案內要套用的 LLM 相關內容。
+### 使用 LokiTool API，設定在專案內要套用的 LLM 相關內容。
 
 若您想在 Loki 專案內設定生成模型，自動套用 LLM 生成回覆，可以使用 Loki 的 `set_llm` 功能來完成。
 
 > [!IMPORTANT]
-> 
+>
 > 使用此功能即代表您已詳閱並同意我們的 **免責聲明**：
+>
 > 1. 啟用生成式 AI 模型設定 (下稱「生成模型」)，即表示使用者已同意本免責聲明。
 > 2. 設定生成模型串接功能後，卓騰語言科技非串接後所生成之內容服務提供者，卓騰語言科技不對所串接之 ChatGPT 或其他生成模型之內容及使用者使用本產品串接其他軟體後因所串接軟體內容修改所生之結果負責。
 
 ## 目錄
+
 [1. 在 Loki 網頁界面設定生成模型](#在-loki-網頁界面設定生成模型)
 
 [1.1 線上版](#線上版)
@@ -26,32 +28,34 @@
 ### 在 Loki 網頁界面設定生成模型
 
 #### 線上版
+
 1. 在您登入 [Loki](https://api.droidtown.co/loki/) 之後，選擇您要的 Loki 專案進入。
 
 2. 進入專案後，在最上面的功能按鈕列即可找到 `設定生成模型` 的按鈕：
 
-    ![設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_01.png?raw=true)
+   ![設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_01.png?raw=true)
 
 3. 點選進入後，選擇您要使用的生成模型並填寫對應的欄位，詳閱並勾選我們的 `免責聲明`。完畢後按下 `儲存設定`，即可設定好生成模型：
 
-    ![填寫生成模型內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_02.png?raw=true)
+   ![填寫生成模型內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_02.png?raw=true)
 
 #### Docker 版
+
 1. 設定生成模型 prompt 內容
-    在我們的 NeuroKumoko 與 GreedySlime 模型專案中，使用生成模型統整各分類的內容是尤為重要的。
-    在未設定任何 prompt 時，您會使用我們預設的 prompt 讓生成模型產生回覆：
+   在我們的 NeuroKumoko 與 GreedySlime 模型專案中，使用生成模型統整各分類的內容是尤為重要的。
+   在未設定任何 prompt 時，您會使用我們預設的 prompt 讓生成模型產生回覆：
 
-    ![預設 prompt 回覆](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_03.png?raw=true)
+   ![預設 prompt 回覆](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_03.png?raw=true)
 
-    或者，您也可以額外替生成模型設置 prompt 內容，以便統整各分類的輸出：
+   或者，您也可以額外替生成模型設置 prompt 內容，以便統整各分類的輸出：
 
-    ![設定生成模型 prompt](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_04.png?raw=true)
+   ![設定生成模型 prompt](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_04.png?raw=true)
 
 2. 設置完成後，生成模型的回覆如下：
 
-    ![自訂 prompt 回覆](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_05.png?raw=true)
+   ![自訂 prompt 回覆](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_05.png?raw=true)
 
-    您可以在 NeuroKumoko 與 GreedySlime 內自訂 prompt，提高回覆的彈性。
+   您可以在 NeuroKumoko 與 GreedySlime 內自訂 prompt，提高回覆的彈性。
 
 ---
 
@@ -60,7 +64,7 @@
 以下詳述在專案 `(Weather)` 內設定生成模型的程式範例。
 
 > [!NOTE]
-> 
+>
 > 若是要將 LLM 設定為 `不使用`，則將 `data` 欄位中的 `llm` 設為 `空字串("")` 即可。
 
 #### 線上版 API
@@ -91,8 +95,8 @@ pprint(response)
 
 ```json
 {
-    "status": true,
-    "msg": "Success!"
+  "status": true,
+  "msg": "Success!"
 }
 ```
 
@@ -125,7 +129,7 @@ pprint(response)
 
 ```json
 {
-    "status": true,
-    "msg": "Success!"
+  "status": true,
+  "msg": "Success!"
 }
 ```

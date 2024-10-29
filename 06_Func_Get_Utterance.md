@@ -25,12 +25,9 @@ pprint(response)
 
 ```json
 {
-    "status": true,
-    "msg": "Success!",
-    "result_list": [
-    	"下午會不會下雨？",
-    	"今天天氣如何？"
-    ]
+  "status": true,
+  "msg": "Success!",
+  "result_list": ["下午會不會下雨？", "今天天氣如何？"]
 }
 ```
 

@@ -1,4 +1,5 @@
 # 取得文本分類或文本分群模型的部屬狀態
+
 > 適用於 `NeuroKumoko(文本分類)` 和 `GreedySlime(文本分群)` 等模型
 
 檢查 Loki 中的 `NeuroKumoko(文本分類)` 和 `GreedySlime(文本分群)` 部屬狀態。
@@ -42,18 +43,21 @@ pprint(response)
 輸出結果如下：
 
 #### 模型分析中
+
 ```json
 {
-    "msg": "Model is deploying...",
-    "progress_status": "processing",
-    "status": true
+  "msg": "Model is deploying...",
+  "progress_status": "processing",
+  "status": true
 }
 ```
+
 #### 分析完成
+
 ```json
 {
-    "msg": "Success!",
-    "progress_status": "completed",
-    "status": true
+  "msg": "Success!",
+  "progress_status": "completed",
+  "status": true
 }
 ```

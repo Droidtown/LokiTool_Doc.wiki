@@ -1,6 +1,7 @@
-### 使用  LokiTool API，套用 Prompt 別名效果，並將訊息輸入 LLM 執行。
+### 使用 LokiTool API，套用 Prompt 別名效果，並將訊息輸入 LLM 執行。
 
 意圖 `(AskWeather)` 內已經包含了以下的別名：
+
 - 將詞彙 `中央氣象局、氣象局 ` 替換為 `預言家`。
 - 將姓名 `丁小雨` 替換為 `梅友仁`。
 
@@ -14,8 +15,8 @@ from pprint import pprint
 #url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
 url = "http://LokiTool_URL/loki/call/" #LokiCall Docker 版請自訂 URL
 payload = {
-    #"username " : " ", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
-    #"loki_key " : " ", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
+    #"username" : "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。     Docker 版不需要此參數！
+    #"loki_key" : "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。 Docker 版不需要此參數！
     "project": "Weather",	#專案名稱
     "intent": "AskWeather",	#意圖名稱
     "func": "run_alias",
@@ -35,15 +36,17 @@ pprint(response)
 
 ```json
 {
-    "status": true,
-    "msg": "Success!",
-    "result_list": [{
-    	"index": 0,
-    	"finish_reason": "stop",
-    	"messages": {
-            "role": "assistant",
-            "content": "噢！你在問我這種問題嗎？當然會下雨啊！因為梅雨季鋒面報到了，而且還有大豪雨特報，這不是很明顯的嗎？我可是很會預測未來的呦！"
-    	}
-    }]
+  "status": true,
+  "msg": "Success!",
+  "result_list": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "messages": {
+        "role": "assistant",
+        "content": "噢！你在問我這種問題嗎？當然會下雨啊！因為梅雨季鋒面報到了，而且還有大豪雨特報，這不是很明顯的嗎？我可是很會預測未來的呦！"
+      }
+    }
+  ]
 }
 ```
