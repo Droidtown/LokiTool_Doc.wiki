@@ -73,7 +73,7 @@ Articut在做的事情，就是：
 |(<MODAL>[\^<]+</MODAL>)?|(<MODAL>[^<]+</MODAL>)?|
 |<(ACTION_verb\|VerbP)>兌換</(ACTION_verb\|VerbP)>|<(ACTION_verb\|VerbP)>兌換</(ACTION_verb\VerbP)>|
 |<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|
-|<CLAUSE_HowQ>[^<+</CLAUSE_HowQ>|<CLAUSE_HowQ>[^<]+</CLAUSE_HowQ>|
+|<CLAUSE_HowQ>多少</CLAUSE_HowQ>|<CLAUSE_HowQ>[^<]+</CLAUSE_HowQ>|
 
 #### 3. 任意時間 `(<TIME_(holiday|justtime|day|week|month|season|year|decade)>[^<]+</TIME_(holiday|justtime|day|week|month|season|year|decade)>){1,10}`
 在 Articut 斷詞中，時間有分成很多類型([一個傳送門飄過](https://api.droidtown.co/document/#Pos_4))，這樣的好處在`Loki`使用上會慢慢浮現，因為可以進一步操作！
