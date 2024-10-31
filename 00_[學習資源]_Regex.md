@@ -45,13 +45,13 @@ Articut在做的事情，就是：
 在這一個結構中，可以匹配一個字到無限個字。像是舉`一百泰銖可以兌換台幣多少`這個例子的話。
 這個句子如果寫成 Regex 會是下表左欄；而如果我們想擴充句子的可能性，像是讓`一百美金可以兌換台幣多少`也對到我們設計的`一百泰銖可以兌換台幣多少`句型，就可以讓**一百泰銖**的位置用`[^<]+`代替，如下表右欄。
 
-|修改前|修改後|
+|原文 regex 調整前|原文 regex 調整後|
 |:-:|:-:|
 |<KNOWLEDGE_currency>**一百泰銖**</KNOWLEDGE_currency>|<KNOWLEDGE_currency>**[^<]+**</KNOWLEDGE_currency>|
 |(<MODAL>[\^<]+</MODAL>)?|(<MODAL>[^<]+</MODAL>)?|
 |<(ACTION_verb\|VerbP)>兌換</(ACTION_verb\|VerbP)>|<(ACTION_verb\|VerbP)>兌換</(ACTION_verb\VerbP)>|
 |<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|<(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>台幣</(UserDefined\|ENTITY_(nounHead\|nouny\|noun\|oov))>|
-|<CLAUSE_HowQ>[^<+</CLAUSE_HowQ>|<CLAUSE_HowQ>[^<]+</CLAUSE_HowQ>|
+|<CLAUSE_HowQ>多少</CLAUSE_HowQ>|<CLAUSE_HowQ>[^<]+</CLAUSE_HowQ>|
 
 如此，只要是`xx可以兌換台幣多少`，都可以對到`一百泰銖可以兌換台幣多少`這個句子結構中了。
 （當然了，這邊的xx需要符合`<KNOWLEDGE_currency>`這個tag。）
