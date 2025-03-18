@@ -65,141 +65,176 @@ value: ["狗狗幣", "Q幣", "以太幣"]
 
    ![下載範本](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img17.png)
 
-   解壓縮 .zip 檔案。檔案目錄結構如下：
-
-   ```
-   .  
-   ├── 專案名稱.py
-   ├── __init__.py
-   ├── account.info
-   └── intent
-       ├── Loki_意圖名稱.py
-       ├── USER_DEFINED.json
-       ├── Updater.py
-       └── __init__.py
-   ```
-
-10. 確認 `account.info` 檔案，是否正確填上 `USERNAME (使用者帳號)` 和 `LOKI_KEY (專案金鑰)`。
-    ![Loki_參數](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_parameters.png)
-
-
-11. 進到 `專案名稱.py`，可以看到許多已編寫好的程式，您只需要關注：。  
-
-  - `execLoki`，因為 `execLoki` 已經把東西都包好了，這部分會在步驟 12 作介紹。
-  - `testLoki` 和 `comTest` 這兩支函式是測試用途，這部分會在步驟 13 作介紹。
-  - `main block` 這部分會在步驟 14 做介紹。
-
-12. 在 `execLoki` 中，input 和 output 分別是：
-
-```markdown
-input
-        content       STR / STR[]    要執行 loki 分析的內容 (可以是字串或字串列表)
-        filterLIST    STR[]          指定要比對的意圖 (空列表代表不指定)
-        splitLIST     STR[]          指定要斷句的符號 (空列表代表不指定)
-                                     * 如果一句 content 內包含同一意圖的多個 utterance，請使用 splitLIST 切割 content
-        refDICT       DICT           幫助建立resultDICT的key
-
-output
-        resultDICT    DICT           合併 runLoki() 的結果
+   解壓縮 .zip 檔案。
+   這邊使用範例專案`FinBot 金融應用機器人`為例，檔案目錄結構如下：
+```
+.
+└── 專案名稱
+    ├── ChatbotMakerUI.py
+    ├── __init__.py
+    ├── account.info
+    ├── intent
+    │   ├── Loki_exchange.py
+    │   ├── USER_DEFINED.json
+    │   └── __init__.py
+    ├── lib
+    │   ├── Account.py
+    │   ├── ChatbotMaker.py
+    │   ├── LLM.py
+    │   ├── Project.py
+    │   ├── Updater.py
+    │   └── __init__.py
+    ├── main.py
+    └── requirements.txt
 ```
 
-具體如何使用將留到後面介紹 main 時介紹。
-
-13.  在 `testLoki` 和 `comTest` 中，我們用卓騰專案 `FinBOT 金融應用機器人` 做為舉例。
-
-```python
-def testLoki(inputLIST, filterLIST):
-    ...
-
-def testIntent():
-    # Exchange
-    print("[TEST] Exchange")
-    inputLIST = ['一百美元可以兌換台幣多少']
-    testLoki(inputLIST, ['Exchange'])
-    print("")
+10. 現在可以開始撰寫程式了，請在這包資料夾外開一個新的`python檔案`，我這邊取名為`project.py`
+```md
+.
+├── FinanceModel
+│   ├── ChatbotMakerUI.py
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-39.pyc
+│   │   └── main.cpython-39.pyc
+│   ├── account.info
+│   ├── intent
+│   │   ├── Loki_Exchange.py
+│   │   ├── USER_DEFINED.json
+│   │   ├── __init__.py
+│   │   └── __pycache__
+│   │       └── Loki_Exchange.cpython-39.pyc
+│   ├── lib
+│   │   ├── Account.py
+│   │   ├── ChatbotMaker.py
+│   │   ├── LLM.py
+│   │   ├── Project.py
+│   │   ├── Updater.py
+│   │   ├── __init__.py
+│   │   └── __pycache__
+│   │       ├── Account.cpython-39.pyc
+│   │       ├── ChatbotMaker.cpython-39.pyc
+│   │       ├── LLM.cpython-39.pyc
+│   │       └── Project.cpython-39.pyc
+│   ├── main.py
+│   └── requirements.txt
+├── **project.py**
 ```
 
-`comTest` 的目的是測試是否正確填入account.info，連上伺服器。
+11. 在`project.py`中直接`from FinanceModel import main`，這將把 Loki 專案納入。
 
-14.  接著我們進到 main block 中，同樣地我們用卓騰專案 `FinBOT 金融應用機器人` 做為舉例。
-
-一開始跑了 `comTest`，我們如果直接執行這支 `專案名稱.py`，可以看到以下截圖：
-
-![comTest 範例](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic14-1.png)
-
-可以看到每個測試的句子都有正確進到所屬的意圖文句中，也印證了在上個步驟所提及之：「`comTest` 的目的是測試是否正確填入account.info，連上伺服器。」
-
-繼續看後面的程式
-
-![mainBlock](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic14-3.png)
-
-- `filterLIST`、`splitLIST` 和 `refDICT` 是 `execLoki` **可能** 會用到的參數：
-  - `filterLIST` **指定要比對的意圖**。可以是空的，寫成 `filterLIST = []`；也可以直接指定意圖，在這個例子中就會寫成 `filterLIST = ['Exchange']` 的形式。
-  - `splitLIST` **指定要斷句的符號**。因為有些句子可能會很長，長到包含多個意圖，如果不斷句的話，只會對到最適合的一個意圖；但如果可以善用 `splitLIST`，就能做到將長句子斷開，進而讓短句子們各自對到適合的意圖。另外，您可能會注意到一個特別的小東西："\u3000"，它是全型空白。
-  - `refDict` **幫助建立 resultDICT 的 key**。像是寫成：
+接著可以直接使用`FinModel.askLoki`將句子送入 Loki，寫法如下（一共有三個句子當範例）。
 
 ```python
-    refDICT = { # value 必須為 list
-        #"key ": []
-        "amount" : [],
-        "source" : [],
-        "target" : []
+from FinanceModel import main as FinModel
+
+if __name__ == "__main__":
+    print("test01:")
+    resultDICT: dict = FinModel.askLoki("我想換美金100元")
+    print(resultDICT)
+
+    print("test02:")
+    resultDICT: dict = FinModel.askLoki("我想換日幣1000元")
+    print(resultDICT)
+
+    print("test03:")
+    resultDICT: dict = FinModel.askLoki("我想吃敘敘苑")
+    print(resultDICT)
+```
+
+12. 不過，現在還只是能夠找到這些句子是對到我們建的 Loki 模型中的哪句。也就是說，你現在執行`project.py`的話，能看到的結果會是這樣...
+```
+'test01:'
+[Exchange] 我想換美金100元 ===> [我]想要[美金][100元]
+{}
+'test02:'
+[Exchange] 我想換日幣1000元 ===> [我]想要[美金][100元]
+{}
+'test03:'
+{}
+```
+
+test01 跟 test02 都有對到我們建的 intent 中的句子；但 test03 則跟我們建的 intent 沒有關係，自然也不會對上符合的句子。
+
+13. 那麼我們要取出句子的什麼資訊以做利用呢？
+
+在這個專案中，處理的句子大致包含三個資訊：`金額`、`幣種`、`人`，我就分別用`amount`、`target`、`who`去代表。
+
+14. 現在既然找到句子了，也明白句子中有什麼資訊是我們要取得的，就該思考如何讓程式獲得句子中的資訊了。
+
+首先請稍微改寫第11點的範例程式，在`project.py`加入 refDICT，並將其送入`FinModel.askLoki`，如下。
+```python
+from pprint import pprint
+
+from FinanceModel import main as FinModel
+
+if __name__ == "__main__":
+    refDICT: dict = {
+        "who": [],
+        "target": [],
+        "amount": []
     }
+    pprint("test01:")
+    resultDICT: dict = FinModel.askLoki("我想換美金100元", refDICT= refDICT)
+    pprint(resultDICT)
+
+    pprint("test02:")
+    resultDICT: dict = FinModel.askLoki("我想換日幣1000元", refDICT= refDICT)
+    pprint(resultDICT)
+
+    pprint("test03:")
+    resultDICT: dict = FinModel.askLoki("我想吃敘敘苑", refDICT= refDICT)
+    pprint(resultDICT)
 ```
 
-- 隨後是 `execLoki` 的參數使用實作，您會看到天氣類型的句子作為舉例。
-  - 第 13 行和第 17 行的差別為 **資料型別** 的不同。同樣的長句子，第 13 行是用字串儲存，而第 17 行是將句子分開，由字串列表的方式儲存。
-  - 第 13 行和第 15 行的差別為 **是否使用 splitLIST**。第 13 行並未使用，第 15 行有使用。
-
-總之，不同參數使用方式會導致 Loki 處理的結果不同。
-
-- 了解完 `execLoki` 的使用後，我們試著改寫句子使其符合 `FinBOT 金融應用機器人` 專案，並將結果印出來，看看是否如我們所想，也就是將第 13 行到第 18 行改寫如下：
-
+接著，請進到 `FinanceModel(專案名稱)` / `intent` / `Loki_Exchange(意圖名稱).py`，這邊就是處理句子邏輯的地方，尤其在`getResult`中你可以看到很多這種結構：
 ```python
-  resultDICT = execLoki("今天美金兌換台幣是多少？100美金能換多少台幣？", filterLIST=filterLIST, refDICT=refDICT)
-  print(resultDICT)
-  resultDICT = execLoki("今天美金兌換台幣是多少？100美金能換多少台幣？", filterLIST=filterLIST, splitLIST=splitLIST, refDICT=refDICT)
-  print(resultDICT)
-  resultDICT = execLoki(["今天美金兌換台幣是多少？", "100美金能換多少台幣？"], filterLIST=filterLIST, refDICT=refDICT)
-  print(resultDICT)
-```
-
-執行程式後可以得到這樣的結果：
-
-![範例結果](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic14-2.png)
-
-可以發現原本很長的句子都能被成功斷句。另外，你可能有注意到每次斷句完成後都有一個 `{}` 出現，這是因為我們還沒寫好 resultDICT，請接著往下閱讀。
-
-15.  在 `intent/Loki_Intent.py` 檔案，開始編譯意圖語意的計算方法。
-
-![意圖範本](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img19.png)
-
-這邊同樣使用 `FinBOT 金融應用機器人` 專案，大概可以寫成：
-
-```python
-if utterance == "[100元][美金][可以]兌換[台幣]多少":
-        if CHATBOT_MODE:
-            resultDICT["response"] = getResponse(utterance, args)
+if utterance == "[我]想要[美金][100元]":
+        if CHATBOT:
+            replySTR = getReply(utterance, args)
+            if replySTR:
+                resultDICT["response"] = replySTR
+                resultDICT["source"] = "reply"
         else:
             # write your code here
-            # resultDICT [key].append(value)
-            resultDICT["amount"].append(args[0])
-            resultDICT["source"].append(args[1])
-            resultDICT["target"].append(args[2])
-            
-if utterance == "[今天][美金]兌換[台幣]是多少":
-    if CHATBOT_MODE:
-        resultDICT["response"] = getResponse(utterance, args)
-    else:
-        # write your code here
-        # resultDICT [key].append(value)
-        resultDICT["source"].append(args[1])
-        resultDICT["target"].append(args[2])
+            # resultDICT[key].append(value)
+            pass
+```
+有寫著`# write your code here`的地方就是要寫邏輯的地方了。
+
+你可能已經迫不及待了(並沒有)，不過先不要急著開始寫程式，先讓我介紹完`args`這個 list。
+
+在`if utterance == "[100元][美金][可以]兌換[台幣]多少":`這個結構中，可以觀察出有些詞是被`[]`括起來的，這些被括起來的玩意兒被按照順序存在 args 中。也就是說`args[0]`指的是`100元`；`args[1]`指的是`美金`；`args[3]`指的是台幣。
+
+結合完所有東西，填滿留空的 code block 後，會是這樣子的：
+```python
+if utterance == "[我]想要[美金][100元]":
+        if CHATBOT:
+            replySTR = getReply(utterance, args)
+            if replySTR:
+                resultDICT["response"] = replySTR
+                resultDICT["source"] = "reply"
+        else:
+            # write your code here
+            # resultDICT[key].append(value)
+            resultDICT["who"].append(args[0])
+            resultDICT["target"].append(args[1])
+            resultDICT["amount"].append(args[2])
+
+            pass
 ```
 
-utterance 中的句子，有些部分是用 `[]` 括起來的，這些被 `[]` 括起來的元素會按照順序存到 `args[]` 之中，可傳回 `resultDICT` 做進一步的利用。
+15. 執行`project.py`後，可以看到......
+```
+'test01:'
+[Exchange] 我想換美金100元 ===> [我]想要[美金][100元]
+{'amount': ['100元'], 'target': ['美金'], 'who': ['我']}
+'test02:'
+[Exchange] 我想換日幣1000元 ===> [我]想要[美金][100元]
+{'amount': ['1000元'], 'target': ['日幣'], 'who': ['我']}
+'test03:'
+{'amount': [], 'target': [], 'who': []}
+```
+test01 和 test02 都有好好地抓到我們要的資訊，而 test03 則是老樣子，並不屬於應該處理的句子範圍，所以完全是空的。
 
-16.  最後，執行 `專案名稱.py` 後，可以看到這樣的結果。
-     ![抽詞結果](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_basic16.png)
-
-17.  至此，您已對建立 `基本意圖` 的使用有一定程度的掌握了，祝您順利。
+16.  至此，您已對建立 `基本意圖` 的使用有一定程度的掌握了，祝您順利。
