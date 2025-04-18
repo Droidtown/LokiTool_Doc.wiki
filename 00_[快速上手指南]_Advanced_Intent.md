@@ -6,9 +6,16 @@
 
   ![意圖名稱](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced02.png)
 
-3. 若有 `自定義詞彙`，可以自行新增；若無，則進入下一步。
+3. 若有 `自定義詞彙`，可以自行新增；若無，則進入下一步。自定義詞彙中的 key 和 value 都會被拿來做為「自定詞彙」使用。比如說，當您要新增虛擬貨幣名稱做為「自定詞彙」時，我們建議可以採用這種方式使用：
+
+```
+key: "_crypto_coin"
+value: ["狗狗幣", "Q幣", "以太幣"]
+```
 
   ![自定義詞彙](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img04.png)
+
+這樣的好處是因為 key 也會被拿來當做自訂詞彙，所以我們就特別用一個「不太可能會出現」的詞彙來做 key (也就是 `_coinType_`) 這麼一來，就能同時保有字典型式儲存的靈活性，也能知道「"狗狗幣", "Q 幣", "以太幣"」指的是同一個東西。稍後如果 intent 的程式碼中需要和資料庫做查詢連結時，比較容易正規化。
 
 4. 輸入意圖文句後點擊 `[分析]` ，系統會賦予預設的正規表達式 (Regex)，根據需求自行調整，最後點擊 `[檢驗]` 驗證正規表達式 (Regex) 是否適用於意圖文句。
 
