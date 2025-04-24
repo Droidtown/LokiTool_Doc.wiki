@@ -183,7 +183,7 @@ test01 跟 test02 都有對到我們建的 intent 中的句子；但 test03 則�
                 resultDICT["source"] = []
             if "target" not in resultDICT:
                 resultDICT["target"] = []
-            
+
             am, cur = extract_currency_info(args[0])
             resultDICT["amount"].append(am)
             resultDICT["source"].append(cur)
@@ -192,6 +192,13 @@ test01 跟 test02 都有對到我們建的 intent 中的句子；但 test03 則�
 
     return resultDICT
   ```
+> [!NOTE]
+>
+> 釐清：請不要改動程式碼中比對用的 utterance！
+> 像是在這例子中`utterance == "一百美元可以兌換台幣多少"`，只改動句子的內容並不能改變比對的句子！
+> 因為 Loki 內的資料存在伺服器中，下載程式碼後，是就當前內容生成對應的程式碼，程式碼的內容連結了伺服器所存專案內部的資訊。說白了，這邊的句子是讓伺服器有資訊比對我們在第4.點所寫的 regular expression 的 key。而改動這邊的句子並不能改變伺服器所存專案的內容，如果要改變伺服器所存專案內容，需要到 Loki 直接更新對應專案，再參考 [更新Loki範本意圖](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E6%9B%B4%E6%96%B0Loki%E7%AF%84%E6%9C%AC%E6%84%8F%E5%9C%96)
+
+
 `[專案名稱.py]`：
 ```python
 if __name__ == "__main__":

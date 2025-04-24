@@ -83,11 +83,14 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 - 長名詞自動偵測的 [範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
 
 ### 額外資源
+- [更新Loki範本意圖](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E6%9B%B4%E6%96%B0Loki%E7%AF%84%E6%9C%AC%E6%84%8F%E5%9C%96)：更新 Loki 專案必備知識
+
 - 關於基本意圖(basic_intent)和進階意圖(advanced_intent)的一系列教學指南
   - [00_[快速上手指南]_Basic_Intent](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97%5D_Basic_Intent)
   - [00_[快速上手指南]_Advanced_Intent](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97%5D_Advanced_Intent)
 - 使用進階意圖(advanced_intent)可能會需要的資源
   - [00_[學習資源]_Regex](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%AD%B8%E7%BF%92%E8%B3%87%E6%BA%90%5D_Regex)
+
 
 ## 二、 文本 \[分類/分群\] 模型
 
