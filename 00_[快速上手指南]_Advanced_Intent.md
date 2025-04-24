@@ -43,7 +43,7 @@ value: ["狗狗幣", "Q幣", "以太幣"]
   ![測試意圖](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced06.png)
 
 7. 重複 4 至 5 步驟，直到全部訓練的文句皆可偵測其 `意圖`。
-9. 回到 Loki 首頁，點擊 `[下載範本]` 後選擇程式語言 (如：Python) 開始下載。
+8. 回到 Loki 首頁，點擊 `[下載範本]` 後選擇程式語言 (如：Python) 開始下載。
 
    ![下載範本](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img17.png)
 
@@ -70,7 +70,7 @@ value: ["狗狗幣", "Q幣", "以太幣"]
     └── requirements.txt
 ```
 
-10. 現在可以開始撰寫程式了，請在這包資料夾外開一個新的`python檔案`，我這邊取名為`project.py`
+9. 現在可以開始撰寫程式了，請在這包資料夾外開一個新的`python檔案`，我這邊取名為`project.py`
 ```md
 .
 ├── FinanceModel
@@ -103,7 +103,7 @@ value: ["狗狗幣", "Q幣", "以太幣"]
 ├── **project.py**
 ```
 
-11. 在`project.py`中直接`from FinanceModel import main`，這將把 Loki 專案納入。
+10. 在`project.py`中直接`from FinanceModel import main`，這將把 Loki 專案納入。
 
 接著可以直接使用`FinModel.askLoki`將句子送入 Loki，寫法如下（一共有三個句子當範例）。
 
@@ -124,7 +124,7 @@ if __name__ == "__main__":
     print(resultDICT)
 ```
 
-12. 不過，現在還只是能夠找到這些句子是對到我們建的 Loki 模型中的哪句。也就是說，你現在執行`project.py`的話，能看到的結果會是這樣...
+11. 不過，現在還只是能夠找到這些句子是對到我們建的 Loki 模型中的哪句。也就是說，你現在執行`project.py`的話，能看到的結果會是這樣...
 
 ```
 'test01:'
@@ -140,7 +140,7 @@ if __name__ == "__main__":
 test01 跟 test02 都有對到我們建的 intent 中的句子；但 test03 則跟我們建的 intent 沒有關係，自然也不會對上符合的句子。
 
 
-13.  在 `intent/Loki_Intent.py` 檔案，開始編譯意圖語意的計算方法。
+12.  在 `intent/Loki_Intent.py` 檔案，開始編譯意圖語意的計算方法。
 
     ![start](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced14.png)
 
@@ -148,7 +148,7 @@ test01 跟 test02 都有對到我們建的 intent 中的句子；但 test03 則�
 >
 > 釐清：進階意圖的使用，和基本意圖不太一樣。
 
-14. 您可以參考基本意圖的第 15 點，或者參看下方的程式碼。
+13. 您可以參考基本意圖的第 15 點，或者參看下方的程式碼。
   ```python
   if utterance == "[100元][美金][可以]兌換[台幣]多少":
         if CHATBOT_MODE:
@@ -164,7 +164,7 @@ test01 跟 test02 都有對到我們建的 intent 中的句子；但 test03 則�
   ![start](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Manual/Loki_img_advanced14-1.png)
 
 
-  15.  至此，您對進階意圖的使用已有基礎概念，下方程式碼為範例程式和結果。
+14.  至此，您對進階意圖的使用已有基礎概念，下方程式碼為範例程式和結果。
 
   `[Loki_意圖名稱.py]`：
   ```python
