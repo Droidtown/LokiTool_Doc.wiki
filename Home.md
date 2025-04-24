@@ -83,6 +83,7 @@ Loki 提供了 `意圖/句型分析模型`，對於不同的使用情境建立�
 - 長名詞自動偵測的 [範例](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E9%95%B7%E5%90%8D%E8%A9%9E%E8%87%AA%E5%8B%95%E5%81%B5%E6%B8%AC)
 
 ### 額外資源
+- [匯入Loki意圖](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E5%8C%AF%E5%85%A5Loki%E6%84%8F%E5%9C%96)：意圖整合必備知識
 - [更新Loki範本意圖](https://github.com/Droidtown/LokiTool_Doc/wiki/00_%5B%E5%A0%B4%E6%99%AF%E7%A4%BA%E7%AF%84%5D_%E6%9B%B4%E6%96%B0Loki%E7%AF%84%E6%9C%AC%E6%84%8F%E5%9C%96)：更新 Loki 專案必備知識
 
 - 關於基本意圖(basic_intent)和進階意圖(advanced_intent)的一系列教學指南
