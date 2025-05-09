@@ -36,6 +36,16 @@
    ![設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_01.png?raw=true)
 
 3. 點選進入後，選擇您要使用的生成模型並填寫對應的欄位，詳閱並勾選我們的 `免責聲明`。完畢後按下 `儲存設定`，即可設定好生成模型：
+   - 生成模型：
+     - 免費模型
+     - OpenAI ChatGPT
+     - Azure ChatGPT
+     - Google Gemini
+     - Antropic Claude
+   - 選擇不同模型後，將會需要填入各模型需要的各項資料，如：API Key，請先到各模型官方平台上申請。
+   - :white_check_mark: 勾選「我同意免責聲明」
+   - :white_check_mark: 打開「Chatbot 模式」
+   - 點選「儲存設定」
 
    ![填寫生成模型內容](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Set_LLM/SetLLM_02.png?raw=true)
 
