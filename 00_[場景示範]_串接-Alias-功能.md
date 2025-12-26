@@ -3,7 +3,8 @@
 Loki 的 Alias 功能可以透過 API 獨立使用，但因為其運作原理和語言的句法 (syntax) 有關，因此仍然需要建立 Loki 專案以便在內部調用 Articut/Loki 的句法分析功能。獨立使用 Alias 的功能，需要三～四個步驟：
 
 1. 先建立一個 Loki 專案及 basic 意圖
-2. 在該專案裡更新 Alias 設定
+2. 選擇好生成模型
+3. 在該專案裡更新 Alias 設定
     該功能的核心是保護機密。當導入了生成模型，可能會有將資料不小心透露給生成模型的狀況發生，Loki 從根本杜絕了這個隱憂，因為在把資料送給生成模型前，Loki 已經將機密詞彙代換掉，待生成模型送回所生成的答案後，Loki 才會把機密詞彙再換回去。
    - `詞彙`：設定好別名後，原生詞彙都會被換成別名。
    - `regex`：設定好別名後，原生 regex 都會被換成別名。
@@ -16,7 +17,10 @@ Loki 的 Alias 功能可以透過 API 獨立使用，但因為其運作原理和
 3. (Optional) 取得套用 Alias 後的文字預覽
 4. 套用 Alias 的設定並和 LLM 互動
 
-以下詳述程式步驟：
+
+以下會使用 API 跟 Loki 詳述程式步驟：
+
+### 步驟一：建立專案、意圖
 
 ```python3
 from requests import post
@@ -35,8 +39,50 @@ payload = {
     }
 }
 response = post(url, json=payload).json()
+```
 
-# 2. 在該專案裡更新 Alias 設定
+#### 也可以使用 Loki 介面操作
+
+幫專案取個名字吧。
+![建立專案](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Update/AliasUpdate_03_projectBuild.png)
+
+
+### 步驟二：設定生成模型
+```python3
+from requests import post
+from pprint import pprint
+
+url = "https://api.droidtown.co/Loki/Call/"  #線上版 URL
+#url = "https://nlu.droidtown.co/Loki/Call/"  #英文版線上 URL
+payload = {
+    "username": "", # 這裡填入您在 https://api.droidtown.co 使用的帳號 email。
+    "loki_key": "", # 這裡填入您在 https://api.droidtown.co 登入後取得的 loki_key。
+    "func": "set_llm",
+    "data": {
+        "llm": "OpenAI ChatGPT", # OpenAI ChatGPT / Azure ChatGPT / 留空
+        "model": "gpt-3.5-turbo-16k", # ChatGPT Model
+        "api_key": "", # ChatGPT Key
+        "endpoint": "", # Only for Azure ChatGPT
+    }
+}
+
+response = post(url, json=payload).json()
+pprint(response)
+```
+#### 也可以使用 LoKi 介面操作
+1. 點選`[設定生成模型]`
+![設定生成模型](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Update/AliasUpdate_03_modelSet.png)
+
+2. 選取要使用的 LLM (生成模型)
+![設定生成模型細節](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Update/AliasUpdate_03_detailModelSet.png)
+
+> [!NOTE]
+> 
+> 這邊有更詳細的版本，[點我](https://github.com/Droidtown/LokiTool_Doc/wiki/09_Func_Set_LLM)。
+
+### 步驟三：在該專案裡更新 Alias 設定
+
+```python3
 payload = {
     "project": "Weather",     #延續前述專案名稱
     "intent": "AskWeather",   #延續前述意圖名稱
@@ -61,7 +107,19 @@ payload = {
 }
 response = post(url, json=payload).json()
 
-# 3. (Optional) 取得套用 Alias 後的文字預覽
+```
+
+#### 也可以使用 LoKi 介面操作
+1. 進到專案中，點選`[Prompt別名設定]`
+![設定alias](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Update/AliasUpdate_04_promptSet.png)
+
+2. 選取想要遮蔽的隱私資訊（也可以自訂 Regular expression）
+![設定alias細節](https://github.com/Droidtown/LokiTool_Doc/blob/main/media/Alias_Update/AliasUpdate_04_detailPromptSet.png)
+
+
+### 步驟四(Optional)：取得套用 Alias 後的文字預覽
+
+```python3
 payload = {
     "project": "Weather",     #延續前述專案名稱
     "intent": "AskWeather",   #延續前述意圖名稱
@@ -76,8 +134,10 @@ payload = {
 response = post(url, json=payload).json()
 #預覽 Alias 代換的結果
 pprint(response)
+```
 
-# 4. 套用 Alias 的設定並和 LLM 互動
+### 步驟五、套用 Alias 的設定並和 LLM 互動
+```python3
 payload = {
     "project": "Weather",	#延續前述專案名稱
     "intent": "AskWeather",	#延續前述意圖名稱
@@ -92,6 +152,7 @@ payload = {
 #不再預覽，直接進行 Alias 代換處理後，送出到 LLM 取得回覆結果。
 response = post(url, json=payload).json()
 pprint(response)
+
 ```
 
 藉由串接 4 組 Loki API，即可直接調用 Loki Alias 的代換功能。
